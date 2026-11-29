@@ -144,6 +144,17 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
 .lcard.soon{opacity:.55;border-style:dashed;box-shadow:none}
 .lcard.soon .chk{border-style:dashed}
 .lh p{margin:0}
+
+[data-theme="mitternacht"]{--bg:#050a1f;--panel:#0b1430;--panel2:#111c3d;--line:#1d2a55;--tx:#e3e9ff;--mut:#8b97c4;--scene:#070e26;--blk:#121d42;--body:#1a2650;--glass:#0b3360;--road:#26346a}
+[data-theme="grau"]{--bg:#1c1f24;--panel:#262a31;--panel2:#2e333b;--line:#3a4049;--tx:#e8eaed;--mut:#9aa1ac;--scene:#20242a;--blk:#30353d;--body:#353b45;--glass:#2b4a57;--road:#4a515c}
+[data-theme="schwarz"]{--bg:#000;--panel:#0a0a0a;--panel2:#141414;--line:#262626;--tx:#f2f2f2;--mut:#9a9a9a;--scene:#050505;--blk:#1a1a1a;--body:#1c1c1c;--glass:#0b3b4f;--road:#333;--shadow:none}
+[data-theme="sepia"]{--bg:#f4ecd8;--panel:#fbf5e6;--panel2:#efe4c8;--line:#dccdaa;--tx:#3b2f1e;--mut:#7a6a52;
+ --gold:#9a6d06;--cyan:#0e7f94;--green:#2f7a1f;--violet:#6d3fc0;--red:#b3261e;--blue:#2a5bb5;--pink:#b8337a;--orange:#c2560c;
+ --road:#c9b994;--blk:#e6d8b8;--scene:#f8f0dc;--body:#e4d6b4;--glass:#cfe3e6;--white:#ffffff;--ink:#2a2013;--tire:#3b2f1e;--shadow:0 8px 24px rgba(59,47,30,.1)}
+.theme{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 6px;flex:none}
+.theme select{background:transparent;color:var(--tx);border:0;font:inherit;font-size:12.5px;padding:6px 2px;cursor:pointer;outline:none;max-width:118px}
+@media(max-width:440px){.theme span{display:none}.theme select{max-width:100px}}
+.theme select option{background:var(--panel);color:var(--tx)}
 </style>
 </head>
 <body>
@@ -152,24 +163,22 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
  <main>
   <header class="top">
    <div class="brand" onclick="go('#start')"><div class="logo" style="background:linear-gradient(135deg,var(--gold),var(--orange))">💡</div><div><b class="mono">BAYAZIT ERFINDER-SCHULE</b><small>Erfindungen, die die Welt verändert haben</small></div></div>
-   <div class="theme" id="theme">
-    <button data-m="dark" title="Dunkel">☾<span> Dunkel</span></button>
-    <button data-m="light" title="Hell">☀<span> Hell</span></button>
-    <button data-m="auto" title="Automatisch">◐<span> Auto</span></button>
-   </div>
+   <label class="theme" id="theme" title="Design"><span aria-hidden="true">🎨</span><select id="themeSel" aria-label="Design wählen">
+    <option value="auto">◐ Auto</option><option value="light">☀ Hell</option><option value="dark">☾ Dunkel</option><option value="mitternacht">🌙 Mitternacht</option><option value="grau">◼ Grau</option><option value="schwarz">● Schwarz</option><option value="sepia">📜 Sepia</option>
+   </select></label>
   </header>
   <div id="view"></div>
-  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 20. November 2026 · Paket 1–7 · 35 Erfindungen</footer>
+  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 29. November 2026 · Paket 1–8 · 42 Erfindungen</footer>
  </main>
 </div>
 <script>
 "use strict";
 const store={get(k,d){try{const v=localStorage.getItem("erfinder_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("erfinder_"+k,JSON.stringify(v))}catch(e){}}};
 const mq=window.matchMedia?matchMedia("(prefers-color-scheme: light)"):null;
-function applyTheme(){const m=store.get("theme","dark");const t=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",t);
- document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
- const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==="light"?"#eef2f7":"#070b12";}
-document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{store.set("theme",b.dataset.m);applyTheme()});
+function applyTheme(){let m=store.get("theme","dark");const ok=["auto","light","dark","mitternacht","grau","schwarz","sepia"];if(!ok.includes(m))m="dark";const t=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",t);
+ const sel=document.getElementById("themeSel");if(sel)sel.value=m;
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#070b12";}
+document.getElementById("themeSel").onchange=e=>{store.set("theme",e.target.value);applyTheme()};
 if(mq&&mq.addEventListener)mq.addEventListener("change",applyTheme);
 applyTheme();
 /* ---------- Szenen-Bausteine ---------- */
@@ -1305,6 +1314,204 @@ Q.push(
 );
 PAKETE.push({id:"p6",icon:"📱",name:"Haushalt, Medizin & Netz",tag:"PAKET 6",ids:["staubsauger","mikrowelle","ct","handy","www"],c:"blue"});
 PAKETE.push({id:"p7",icon:"🛰️",name:"Bild, Chip & Navigation",tag:"PAKET 7",ids:["fotografie","duebel","mikrochip","gps","smartphone"],c:"pink"});
+L.sort((a,b)=>{const ix=id=>{let n=0;for(const p of PAKETE){const k=p.ids.indexOf(id);if(k>=0)return n+k;n+=p.ids.length}return 999};return ix(a.id)-ix(b.id)});
+
+/* ---------- Paket 8 ---------- */
+(function(){const ids={2:"dampfmaschine",11:"telegraf",19:"dampflok",22:"luftreifen",26:"streichholz",33:"brille",35:"fernrohr"};PLAN.forEach(p=>{if(ids[p.nr])p.id=ids[p.nr]})})();
+function balken(lt){const a=Math.sin(lt*2)*.14,lx=180-120*Math.cos(a),ly=70+120*Math.sin(a),rx=180+120*Math.cos(a),ry=70-120*Math.sin(a);
+ return `<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" style="stroke:#9a6a36;stroke-width:7;stroke-linecap:round"/><line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly+60).toFixed(1)}" style="stroke:var(--mut);stroke-width:3"/><rect x="${(lx-18).toFixed(1)}" y="${(ly+60).toFixed(1)}" width="36" height="10" rx="2" style="fill:var(--mut)"/><line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${rx.toFixed(1)}" y2="182" style="stroke:var(--mut);stroke-width:3"/>`}
+function kolben(lt){const a=lt*3,x=200+40*Math.sin(a),px=310+22*Math.sin(a),py=100-22*Math.cos(a);
+ return `<rect x="${(x-8).toFixed(1)}" y="84" width="16" height="32" rx="2" style="fill:var(--mut)"/><rect x="152" y="84" width="${(x-160).toFixed(1)}" height="32" style="fill:var(--cyan);fill-opacity:.3"/><line x1="${(x+8).toFixed(1)}" y1="100" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" style="stroke:var(--tx);stroke-width:3;stroke-linecap:round"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" style="fill:var(--gold)"/>`}
+const SOS=[[1,1],[0,1],[1,1],[0,1],[1,1],[0,3],[1,3],[0,1],[1,3],[0,1],[1,3],[0,3],[1,1],[0,1],[1,1],[0,1],[1,1],[0,6]];
+function morse(lt){const U=.16,total=SOS.reduce((s,x)=>s+x[1],0)*U,t=lt%total;let acc=0,on=0;const marks=[];
+ for(const[s,l]of SOS){const st=acc,en=acc+l*U;if(s&&st<t)marks.push([st,Math.min(en,t)]);if(t>=st&&t<en)on=s;acc=en}
+ const cb=on?"var(--cyan)":"var(--line)";let o=`<rect x="24" y="${on?118:112}" width="70" height="10" rx="3" style="fill:#9a6a36"/><circle cx="34" cy="${on?116:110}" r="6" style="fill:var(--tx)"/><rect x="20" y="130" width="80" height="8" rx="2" style="fill:var(--mut)"/>
+ <path d="M94,134 L130,134 L130,80 L190,80 M100,144 L120,144 L120,170 L210,170 L210,120" style="fill:none;stroke:${cb};stroke-width:2.5"/>
+ <rect x="190" y="70" width="40" height="40" rx="4" style="fill:var(--${on?"gold":"panel2"});fill-opacity:${on?.6:1};stroke:var(--tx);stroke-width:2"/><text x="210" y="95" text-anchor="middle" style="fill:var(--tx);font-size:9px;font-weight:700">Magnet</text>
+ <line x1="210" y1="110" x2="210" y2="${on?136:126}" style="stroke:var(--tx);stroke-width:3"/><rect x="150" y="140" width="196" height="22" rx="2" style="fill:var(--white);stroke:var(--mut)"/>`;
+ marks.forEach(([a,b])=>{const x1=210-(t-a)*60,x2=210-(t-b)*60;if(x2<152)return;o+=`<rect x="${Math.max(152,x1).toFixed(1)}" y="148" width="${Math.max(2,x2-Math.max(152,x1)).toFixed(1)}" height="6" rx="3" style="fill:var(--ink)"/>`});
+ return o+`<text x="300" y="100" text-anchor="middle" style="fill:var(--${on?"cyan":"mut"});font-size:13px;font-weight:800;font-family:ui-monospace,Consolas,monospace">${on?"Strom an":"Strom aus"}</text>`}
+
+L.push(
+{id:"brille",a:"medizin",title:"Die Brille",sub:"um 1285 · Italien · Erfinder unbekannt",
+ steps:["Viele Menschen sehen im Alter in der Nähe immer unschärfer. Früher konnten sie dann nicht mehr lesen oder feine Arbeiten machen – zum Beispiel Mönche, die Bücher abschrieben.",
+ "Schon um das Jahr 1000 benutzt man Lesesteine: Halbkugeln aus Glas oder Bergkristall, die man auf die Schrift legt. Sie machen die Buchstaben größer.",
+ "Um 1285 entstehen in Italien die ersten Brillen: zwei geschliffene Linsen in einem Rahmen, in der Mitte zusammengenietet. Man hält sie vor die Augen oder klemmt sie auf die Nase. Wer sie erfunden hat, weiß niemand genau.",
+ "So hilft eine Brille: Eine gewölbte Sammellinse bündelt das Licht, damit das Bild genau auf der Netzhaut im Auge scharf wird. Ab etwa 1450 gibt es auch Zerstreuungslinsen für Kurzsichtige.",
+ "Bügel über den Ohren gibt es erst ab etwa 1730. Heute helfen Brillen und Kontaktlinsen Millionen Menschen – fast jeder zweite Erwachsene in Deutschland trägt eine Sehhilfe."],
+ els:[P(0,180,24,"Vorher: im Alter unscharf","mut",{e:1}),E(0,90,98,"👴",44,{e:1}),T(0,90,146,"kann nicht mehr lesen","mut",10,{e:1}),E(0,270,98,"📜",40,{e:1}),T(0,270,146,"Buchstaben verschwimmen","red",10,{b:1,e:1}),
+ P(1,180,24,"um 1000: Lesesteine","gold",{e:2}),...[0,1,2].map(k=>R(1,30,112+k*14,300,5,"mut",.5,{r:2,e:2})),RAW(1,`<path d="M100,154 Q160,66 220,154 Z" style="fill:var(--glass);fill-opacity:.65;stroke:var(--cyan);stroke-width:2"/>`,{e:2}),T(1,160,140,"ABC","tx",22,{b:1,m:1,d:.4,e:2}),T(1,180,190,"Halbkugel aus Glas oder Bergkristall","mut",10,{e:2}),
+ P(2,180,24,"um 1285 · Italien","gold",{e:3}),RAW(2,`<circle cx="120" cy="98" r="34" style="fill:var(--glass);fill-opacity:.4;stroke:var(--tx);stroke-width:4"/><circle cx="240" cy="98" r="34" style="fill:var(--glass);fill-opacity:.4;stroke:var(--tx);stroke-width:4"/><path d="M150,84 L180,64 L210,84" style="fill:none;stroke:var(--tx);stroke-width:4"/><circle cx="180" cy="64" r="5" style="fill:var(--gold)"/>`,{e:3}),
+ T(2,180,158,"zwei Linsen, in der Mitte vernietet","tx",10.5,{b:1,e:3}),T(2,180,176,"Erfinder unbekannt","mut",10,{e:3}),
+ P(3,180,24,"So hilft die Linse","cyan",{e:4}),C(3,282,110,40,"white",.1,{st:"tx",e:4}),R(3,316,90,6,40,"red",.6,{r:3,e:4}),RAW(3,`<ellipse cx="130" cy="110" rx="9" ry="42" style="fill:var(--glass);fill-opacity:.7;stroke:var(--cyan);stroke-width:2"/>`,{e:4}),
+ Ln(3,24,80,130,80,"gold",{e:4}),Ln(3,24,110,130,110,"gold",{e:4}),Ln(3,24,140,130,140,"gold",{e:4}),Ln(3,130,80,318,110,"gold",{d:.5,e:4}),Ln(3,130,110,318,110,"gold",{d:.5,e:4}),Ln(3,130,140,318,110,"gold",{d:.5,e:4}),
+ T(3,130,172,"Sammellinse","cyan",10,{b:1,e:4}),T(3,282,172,"scharf auf der Netzhaut","green",10,{b:1,d:.8,e:4}),
+ P(4,180,24,"Heute: Hilfe für Millionen","green"),...ICONROW(4,[["👓","Brille"],["👁️","Kontaktlinsen"],["🕶️","Sonnenbrille"]],92),P(4,180,190,"Bügel erst ab etwa 1730","gold",{d:.8})],
+ info:{was:"Eine Brille ist eine Sehhilfe aus zwei Linsen in einem Gestell. Die Linsen gleichen Sehfehler des Auges aus.",
+ so:"Sammellinsen sind in der Mitte dicker (für Weitsichtige und zum Lesen), Zerstreuungslinsen am Rand dicker (für Kurzsichtige).",
+ bed:"Mit der Brille konnten Menschen bis ins hohe Alter lesen und arbeiten. Aus dem Linsenschleifen entstanden später Fernrohr und Mikroskop.",
+ tipp:"Die Stärke einer Linse misst man in Dioptrien: 1 geteilt durch die Brennweite in Metern. Rechne: Brennweite 0,5 m → 1 : 0,5 = 2 Dioptrien."}},
+{id:"fernrohr",a:"medizin",title:"Das Fernrohr",sub:"1608 Hans Lipperhey · 1609 Galileo Galilei",
+ steps:["Ohne Hilfsmittel sieht man den Mond nur als hellen Fleck, und ferne Schiffe erkennt man erst, wenn sie schon nah sind.",
+ "Am 2. Oktober 1608 beantragt der Brillenmacher Hans Lipperhey aus Middelburg in den Niederlanden ein Patent auf ein Fernrohr: zwei Linsen in einem Rohr – ferne Dinge erscheinen nah.",
+ "1609 hört der Italiener Galileo Galilei davon und baut eigene Fernrohre, die bis etwa 20-fach vergrößern. Er richtet sie zum Himmel und entdeckt Krater auf dem Mond, die Phasen der Venus und im Januar 1610 vier Monde des Jupiter.",
+ "1611 beschreibt Johannes Kepler ein Fernrohr mit zwei Sammellinsen. 1668 baut Isaac Newton das erste Spiegelteleskop: Ein gewölbter Spiegel sammelt das Licht – noch mehr als eine Linse.",
+ "Heute schauen riesige Teleskope auf Bergen und im Weltall in die Tiefen des Universums – das Hubble-Teleskop seit 1990 und das James-Webb-Teleskop seit 2021. Sie sehen Galaxien, die Milliarden Lichtjahre entfernt sind."],
+ els:[P(0,180,24,"Vorher: nur das Auge","mut",{e:1}),E(0,90,98,"🌕",44,{e:1}),T(0,90,146,"Mond: nur ein Fleck","mut",10,{e:1}),E(0,270,98,"⛵",40,{e:1}),T(0,270,146,"Schiffe: winzig","mut",10,{e:1}),
+ P(1,180,24,"2. Oktober 1608 · Lipperhey","gold",{e:2}),R(1,60,92,200,32,"panel2",1,{r:4,st:"tx",e:2}),RAW(1,`<ellipse cx="60" cy="108" rx="7" ry="24" style="fill:var(--glass);stroke:var(--cyan);stroke-width:2"/><ellipse cx="260" cy="108" rx="5" ry="14" style="fill:var(--glass);stroke:var(--cyan);stroke-width:2"/>`,{e:2}),
+ E(1,298,108,"👁️",24,{e:2}),T(1,60,148,"Objektiv","cyan",10,{b:1,e:2}),T(1,260,148,"Okular","cyan",10,{b:1,e:2}),T(1,180,182,"Brillenmacher aus Middelburg","mut",10,{e:2}),
+ P(2,180,24,"1609/1610 · Galileo Galilei","gold",{e:3}),C(2,90,110,28,"orange",.85,{e:3}),...[[30,110],[136,108],[160,112],[184,110]].map(([x,y],i)=>C(2,x,y,4,"white",1,{d:.3+.2*i,e:3})),T(2,110,160,"Jupiter + 4 Monde","tx",10.5,{b:1,e:3}),
+ T(2,276,86,"bis etwa 20-fach","gold",12,{b:1,m:1,e:3}),T(2,276,112,"Mondkrater","mut",10,{d:.4,e:3}),T(2,276,128,"Phasen der Venus","mut",10,{d:.6,e:3}),
+ P(3,180,24,"Linsen oder Spiegel","cyan",{e:4}),R(3,14,52,152,94,"blue",.1,{r:12,st:"blue",e:4}),T(3,90,80,"1611: Kepler","blue",12,{b:1,e:4}),T(3,90,102,"zwei Sammellinsen","mut",10,{e:4}),
+ R(3,194,52,152,94,"violet",.1,{r:12,st:"violet",d:.4,e:4}),T(3,270,80,"1668: Newton","violet",12,{b:1,d:.4,e:4}),T(3,270,102,"Spiegelteleskop","mut",10,{d:.4,e:4}),T(3,180,176,"Spiegel sammeln noch mehr Licht","tx",10.5,{b:1,d:.8,e:4}),
+ P(4,180,24,"Heute: Blick ins Weltall","green"),...ICONROW(4,[["🔭","Hobby-Teleskop"],["🛰️","Hubble 1990"],["✨","James Webb 2021"]],92),P(4,180,190,"Galaxien, Milliarden Lichtjahre weit","cyan",{d:.8})],
+ info:{was:"Ein Fernrohr (Teleskop) lässt weit entfernte Dinge näher und größer erscheinen. Es sammelt Licht mit Linsen oder Spiegeln.",
+ so:"Vorne sammelt das große Objektiv (oder ein Spiegel) das Licht zu einem Bild, hinten vergrößert das Okular dieses Bild für das Auge.",
+ bed:"Mit dem Fernrohr begann die moderne Astronomie: Galileo zeigte, dass sich nicht alles um die Erde dreht. Auch Seefahrt und Vermessung profitierten.",
+ tipp:"Rechne: Von Lipperheys Patentantrag (1608) bis zum Start des James-Webb-Teleskops (2021) vergingen 413 Jahre. Mehr dazu in der Weltraum-Schule."}},
+{id:"dampfmaschine",a:"strom",title:"Die Dampfmaschine",sub:"1712 Thomas Newcomen · 1769 James Watt",
+ steps:["Früher kam Kraft von Menschen, Pferden, Wind und Wasser. In den englischen Kohlebergwerken stand oft Grundwasser – es musste mühsam abgepumpt werden.",
+ "1712 baut Thomas Newcomen eine Dampfmaschine, die Wasser aus Bergwerken pumpt. Ein großer Balken schaukelt hin und her. Sie funktioniert – braucht aber riesige Mengen Kohle.",
+ "1769 erhält der Schotte James Watt ein Patent auf eine bessere Maschine: Der Dampf kühlt in einem getrennten Kondensator ab, der Zylinder bleibt heiß. Seine Maschine braucht nur noch etwa ein Viertel der Kohle.",
+ "So funktioniert sie: Im Kessel wird Wasser zu Dampf erhitzt. Der Dampf drückt einen Kolben im Zylinder hin und her. Über eine Stange wird daraus die Drehung eines Schwungrads.",
+ "Die Dampfmaschine treibt Fabriken, Webstühle, Lokomotiven und Schiffe an – die Industrielle Revolution beginnt. Nach James Watt ist die Einheit der Leistung benannt: Watt."],
+ els:[P(0,180,24,"Vorher: Muskeln, Wind, Wasser","mut",{e:1}),...ICONROW(0,[["🐴","Pferde"],["🌬️","Windmühlen"],["💧","Wasserräder"]],92,{e:1}),T(0,180,186,"Bergwerke laufen voll Wasser","red",11,{b:1,e:1}),
+ P(1,180,24,"1712 · Thomas Newcomen","gold",{e:2}),G(1,"170,90 190,90 180,70","mut",1,{e:2}),R(1,170,90,20,96,"mut",.5,{e:2}),R(1,40,110,60,76,"panel2",1,{st:"tx",e:2}),FN(1,balken,{e:2}),
+ T(1,70,204,"Dampf-Zylinder","cyan",9.5,{b:1,e:2}),T(1,300,204,"Pumpe","mut",9.5,{b:1,e:2}),T(1,240,130,"pumpt Wasser","tx",10,{b:1,e:2}),T(1,240,146,"braucht viel Kohle","red",10,{b:1,e:2}),
+ P(2,180,24,"1769 · James Watt","gold",{e:3}),E(2,80,96,"👨‍🔧",44,{e:3}),T(2,80,146,"James Watt","gold",11,{b:1,e:3}),T(2,80,162,"Schottland","mut",9.5,{e:3}),
+ R(2,180,60,166,90,"gold",.1,{r:12,st:"gold",d:.4,e:3}),T(2,263,86,"getrennter Kondensator","tx",10.5,{b:1,d:.4,e:3}),T(2,263,106,"Zylinder bleibt heiß","mut",10,{d:.4,e:3}),T(2,263,130,"nur ¼ der Kohle","green",12,{b:1,d:.8,e:3}),
+ P(3,180,24,"Dampf drückt den Kolben","cyan",{e:4}),R(3,26,110,80,50,"red",.25,{r:22,st:"red",e:4}),T(3,66,140,"Kessel","tx",9.5,{b:1,e:4}),E(3,66,180,"🔥",26,{e:4}),FL(3,[[106,124],[130,124],[130,100],[150,100]],"cyan",{n:4,dur:1,e:4}),
+ R(3,150,80,124,40,"panel2",1,{r:4,st:"tx",e:4}),FN(3,kolben,{e:4}),SPIN(3,310,100,24,"tx",{sp:.48,e:4}),T(3,212,140,"Zylinder","mut",9.5,{e:4}),T(3,310,140,"Schwungrad","mut",9.5,{e:4}),T(3,200,190,"Hin und Her wird zur Drehung","tx",10.5,{b:1,e:4}),
+ P(4,180,24,"Die Industrielle Revolution","green"),...ICONROW(4,[["🏭","Fabriken"],["🚂","Lokomotiven"],["🚢","Dampfschiffe"],["🧵","Webstühle"]],86),P(4,180,188,"Einheit „Watt“ nach James Watt","gold",{d:.8})],
+ info:{was:"Eine Dampfmaschine wandelt die Wärme von brennender Kohle mit Hilfe von Wasserdampf in Bewegung um.",
+ so:"Kessel mit Feuer, Zylinder mit Kolben, Kolbenstange und Schwungrad – oft mit einem großen Schornstein und viel Rauch.",
+ bed:"Die Dampfmaschine machte Arbeit unabhängig von Muskelkraft, Wind und Flüssen. Fabriken, Eisenbahnen und Dampfschiffe veränderten die ganze Welt.",
+ tipp:"Watt erfand auch die Einheit PS (Pferdestärke), um seine Maschinen mit Pferden zu vergleichen. Rechne: 1 kW sind etwa 1,36 PS – ein 100-kW-Auto hat also rund 136 PS."}},
+{id:"dampflok",a:"verkehr",title:"Die Dampflokomotive",sub:"1804 Richard Trevithick · 1825 George Stephenson",
+ steps:["Früher zogen Pferde Wagen auf Holz- oder Eisenschienen – zum Beispiel Kohle aus den Bergwerken. Das ging langsam, und Pferde brauchen Pausen.",
+ "Am 21. Februar 1804 fährt in Wales die erste Dampflokomotive auf Schienen. Der Ingenieur Richard Trevithick hat sie gebaut. Sie zieht rund 10 Tonnen Eisen und etwa 70 Männer.",
+ "So fährt eine Dampflok: Im Feuerraum brennt Kohle, im Kessel entsteht Dampf. Der Dampf drückt Kolben hin und her, und Stangen treiben die Räder an. Den Abdampf pustet die Lok durch den Schornstein.",
+ "1825 eröffnet George Stephenson die erste öffentliche Dampfeisenbahn zwischen Stockton und Darlington in England. 1829 erreicht seine „Rocket“ rund 47 km/h. Am 7. Dezember 1835 fährt der „Adler“ von Nürnberg nach Fürth – die erste Eisenbahn in Deutschland.",
+ "Bald verbinden Eisenbahnen ganze Länder. Heute fahren Elektroloks und der ICE mit bis zu 300 km/h. Dampfloks sieht man noch bei Museumsbahnen."],
+ els:[P(0,180,24,"Vorher: Pferde ziehen Wagen","mut",{e:1}),E(0,90,98,"🐎",44,{e:1}),T(0,90,146,"Pferdebahn","mut",10,{e:1}),E(0,270,98,"⛏️",40,{e:1}),T(0,270,146,"Kohle aus Bergwerken","mut",10,{e:1}),Ln(0,20,170,340,170,"mut",{w:3,e:1}),
+ P(1,180,24,"21. Februar 1804 · Trevithick","gold",{e:2}),E(1,80,96,"👨‍🔧",44,{e:2}),T(1,80,146,"Richard Trevithick","gold",11,{b:1,e:2}),T(1,80,162,"Wales","mut",9.5,{e:2}),
+ R(1,180,60,166,90,"gold",.1,{r:12,st:"gold",d:.4,e:2}),T(1,263,86,"erste Lok auf Schienen","tx",10.5,{b:1,d:.4,e:2}),T(1,263,108,"zieht 10 Tonnen Eisen","mut",10,{d:.4,e:2}),T(1,263,124,"und etwa 70 Männer","mut",10,{d:.4,e:2}),
+ P(2,200,24,"So fährt eine Dampflok","cyan",{e:3}),Ln(2,20,174,340,174,"mut",{w:3,e:3}),RAW(2,`<rect x="80" y="84" width="160" height="50" rx="16" style="fill:var(--blk);stroke:var(--tx);stroke-width:2"/><rect x="236" y="62" width="56" height="72" rx="4" style="fill:var(--red);fill-opacity:.7;stroke:var(--tx);stroke-width:2"/><rect x="248" y="72" width="30" height="22" rx="2" style="fill:var(--glass)"/><rect x="104" y="54" width="18" height="32" rx="3" style="fill:var(--blk);stroke:var(--tx);stroke-width:2"/><rect x="70" y="130" width="230" height="8" rx="2" style="fill:var(--mut)"/>`,{e:3}),
+ SPIN(2,130,152,20,"tx",{sp:.6,e:3}),SPIN(2,186,152,20,"tx",{sp:.6,e:3}),SPIN(2,262,156,16,"tx",{sp:.75,e:3}),FL(2,[[113,52],[96,40],[70,30]],"mut",{n:5,dur:1.6,r:5,e:3}),E(2,150,110,"🔥",18,{d:.4,e:3}),
+ T(2,180,200,"Feuer → Kessel → Dampf → Kolben → Räder","tx",10,{b:1,e:3}),
+ P(3,180,24,"Die Eisenbahn kommt","gold",{e:4}),Ln(3,20,120,340,120,"line",{w:3,e:4}),...YR(3,60,"1825","Stockton–Darlington","gold",{e:4}),...YR(3,180,"1829","Rocket: 47 km/h","red",{d:.4,e:4}),...YR(3,300,"1835","Nürnberg–Fürth","green",{d:.8,e:4}),T(3,300,160,"der „Adler“","gold",10,{b:1,d:.8,e:4}),
+ P(4,180,24,"Heute: E-Loks & ICE","green"),...ICONROW(4,[["🚂","Museumsbahn"],["🚆","E-Lok"],["🚄","ICE: 300 km/h"]],92),P(4,180,190,"Dampfloks fahren noch bei Museumsbahnen","cyan",{d:.8})],
+ info:{was:"Eine Dampflokomotive ist eine Lok, die von einer Dampfmaschine angetrieben wird. Sie zieht Wagen auf Schienen.",
+ so:"Großer runder Kessel, Schornstein vorne, Führerhaus hinten, große Räder mit Stangen – und dicke Rauch- und Dampfwolken.",
+ bed:"Die Eisenbahn machte Reisen und Warentransport schnell und billig. Städte wuchsen, Handel und Industrie blühten auf.",
+ tipp:"Rechne: Ein ICE mit 300 km/h ist etwa 6-mal so schnell wie Stephensons „Rocket“ mit 47 km/h. Ein Nachbau des „Adlers“ steht im DB Museum in Nürnberg."}},
+{id:"streichholz",a:"haushalt",title:"Das Streichholz",sub:"1826 John Walker · 1844 Gustaf Erik Pasch",
+ steps:["Früher machte man Feuer mit Feuerstein und Stahl: Man schlug Funken auf leicht brennbaren Zunder und pustete vorsichtig. Das dauerte oft lange.",
+ "1826 bemerkt der englische Apotheker John Walker: Ein Holzstäbchen mit einer bestimmten Chemikalien-Mischung an der Spitze fängt Feuer, wenn man es durch Sandpapier zieht. Das Reibzündholz ist erfunden.",
+ "So zündet ein Streichholz: Beim Reiben entsteht Wärme. Die Wärme entzündet die Stoffe im Zündkopf – das Holz fängt Feuer.",
+ "Bald gibt es Streichhölzer mit weißem Phosphor. Sie zünden überall – sind aber giftig und machen viele Arbeiter in den Fabriken krank. 1844 erfindet der Schwede Gustaf Erik Pasch das Sicherheitszündholz: Ein Teil des Zündstoffs, ungiftiger roter Phosphor, sitzt auf der Reibfläche der Schachtel.",
+ "Sicherheitszündhölzer zünden nur an der Reibfläche der Schachtel. Heute benutzt man sie für Kerzen, Kamin, Grill und beim Camping."],
+ els:[P(0,180,24,"Vorher: Feuerstein & Zunder","mut",{e:1}),E(0,90,98,"🪨",40,{e:1}),T(0,90,146,"Feuerstein + Stahl","mut",10,{e:1}),...[0,1,2,3].map(k=>C(0,116+k*6,84-k*4,2.5,"gold",1,{d:.2*k,e:1})),E(0,270,98,"⏳",36,{e:1}),T(0,270,146,"dauert oft lange","red",10,{b:1,e:1}),
+ P(1,180,24,"1826 · John Walker","gold",{e:2}),E(1,80,96,"🧪",40,{e:2}),T(1,80,146,"John Walker","gold",11,{b:1,e:2}),T(1,80,162,"Apotheker, England","mut",9.5,{e:2}),
+ R(1,190,138,130,14,"#b59a6a",.85,{r:2,e:2}),Ln(1,200,128,300,94,"#d9b26f",{w:6,e:2}),C(1,302,93,8,"red",1,{e:2}),E(1,308,76,"🔥",22,{d:1,e:2}),T(1,255,176,"durch Sandpapier ziehen","tx",10,{b:1,e:2}),
+ P(2,180,24,"So zündet es","cyan",{e:3}),P(2,60,70,"Reibung","gold",{e:3}),A(2,94,70,142,70,"mut",{d:.3,e:3}),P(2,170,70,"Wärme","orange",{d:.4,e:3}),A(2,198,70,232,70,"mut",{d:.7,e:3}),P(2,290,70,"Zündkopf brennt","red",{d:.8,e:3}),
+ Ln(2,110,170,236,146,"#d9b26f",{w:7,e:3}),C(2,240,145,9,"red",1,{e:3}),E(2,248,124,"🔥",28,{d:1.1,e:3}),
+ P(3,180,24,"Sicher statt giftig","gold",{e:4}),R(3,14,52,152,94,"red",.1,{r:12,st:"red",e:4}),T(3,90,80,"1830er:","red",11,{b:1,e:4}),T(3,90,98,"weißer Phosphor","tx",10.5,{b:1,e:4}),T(3,90,118,"giftig für Arbeiter","mut",10,{e:4}),
+ R(3,194,52,152,94,"green",.1,{r:12,st:"green",d:.4,e:4}),T(3,270,80,"1844: Pasch, Schweden","green",10.5,{b:1,d:.4,e:4}),T(3,270,98,"Sicherheitszündholz","tx",10.5,{b:1,d:.4,e:4}),T(3,270,118,"Zündstoff auf der Schachtel","mut",9.5,{d:.4,e:4}),
+ P(4,180,24,"Heute","green"),...ICONROW(4,[["🕯️","Kerzen"],["🔥","Kamin & Grill"],["⛺","Camping"]],92),P(4,180,190,"Zündet nur an der Reibfläche","cyan",{d:.8})],
+ info:{was:"Ein Streichholz (Zündholz) ist ein Holzstäbchen mit einem Zündkopf, der sich durch Reiben entzündet.",
+ so:"Sicherheitszündhölzer erkennst du an der braunen Reibfläche an der Seite der Schachtel – nur dort zünden sie.",
+ bed:"Feuer gab es plötzlich auf Knopfdruck – für Herd, Licht und Wärme. Das Sicherheitszündholz machte es dazu ungefährlich für die Arbeiter.",
+ tipp:"Feuer ist gefährlich: Streichhölzer gehören nicht in Kinderhände. Rechne: 3 Schachteln mit je 40 Hölzern sind 120 Streichhölzer."}},
+{id:"telegraf",a:"komm",title:"Der Telegraf",sub:"1837 · Samuel Morse · USA",
+ steps:["Früher brachten Reiter oder Brieftauben Nachrichten. Ab 1794 gab es in Frankreich den optischen Telegrafen: Türme mit beweglichen Signalarmen, die man mit dem Fernrohr ablas – aber nur bei gutem Wetter.",
+ "Der Amerikaner Samuel Morse ist eigentlich Maler. Gemeinsam mit Alfred Vail entwickelt er ab 1837 einen elektrischen Telegrafen – und dazu einen Code aus kurzen und langen Zeichen: den Morsecode.",
+ "So funktioniert er: Drückt man die Taste, fließt Strom durch die Leitung. Beim Empfänger zieht ein Elektromagnet einen Stift auf einen Papierstreifen – kurz gedrückt ergibt einen Punkt, lang gedrückt einen Strich.",
+ "Jeder Buchstabe hat ein eigenes Muster aus Punkten und Strichen. E ist nur ein Punkt, S sind drei Punkte, O drei Striche. Der berühmte Notruf SOS lautet: · · · — — — · · ·",
+ "Am 24. Mai 1844 schickt Morse die erste Nachricht von Washington nach Baltimore, rund 60 km: „Was hat Gott gewirkt!“ 1866 liegt ein Telegrafenkabel durch den Atlantik. Der Telegraf ist der Vorläufer von Telefon, Fax und Internet."],
+ els:[P(0,180,24,"Vorher: Boten & Signale","mut",{e:1}),...ICONROW(0,[["🐎","Reiter"],["🕊️","Brieftauben"],["🚩","Signal-Türme"]],92,{e:1}),T(0,180,186,"1794: optischer Telegraf in Frankreich","mut",10,{e:1}),
+ P(1,180,24,"1837 · Samuel Morse","gold",{e:2}),E(1,80,96,"🎨",40,{e:2}),T(1,80,146,"Samuel Morse","gold",11,{b:1,e:2}),T(1,80,162,"eigentlich Maler","mut",9.5,{e:2}),
+ T(1,262,86,"mit Alfred Vail:","mut",10,{d:.4,e:2}),T(1,262,106,"elektrischer Telegraf","tx",11,{b:1,d:.4,e:2}),T(1,262,132,"+ Morsecode","cyan",12,{b:1,d:.8,e:2}),
+ P(2,180,24,"Strom an – Strom aus","cyan",{e:3}),FN(2,morse,{e:3}),T(2,60,160,"Taste","mut",9.5,{b:1,e:3}),T(2,248,182,"Papierstreifen","mut",9.5,{b:1,e:3}),
+ P(3,180,24,"Der Morsecode","gold",{e:4}),...[["A","· —"],["E","·"],["S","· · ·"],["O","— — —"]].flatMap(([l,c],i)=>[T(3,40,68+i*30,l,"gold",16,{b:1,m:1,d:.2*i,e:4}),T(3,70,68+i*30,c,"tx",16,{b:1,m:1,an:"start",d:.2*i,e:4})]),
+ R(3,184,56,162,92,"red",.12,{r:12,st:"red",d:1,e:4}),T(3,265,90,"SOS","red",22,{b:1,m:1,d:1,e:4}),T(3,265,124,"· · · — — — · · ·","tx",13,{b:1,m:1,d:1,e:4}),
+ P(4,180,24,"24. Mai 1844: Washington – Baltimore","green"),T(4,180,72,"„Was hat Gott gewirkt!“","tx",13,{b:1}),T(4,180,94,"erste Nachricht über rund 60 km","mut",10),T(4,180,130,"1866: Kabel durch den Atlantik","gold",11,{b:1,d:.5}),P(4,180,180,"Vorläufer von Telefon, Fax & Internet","cyan",{d:.9})],
+ info:{was:"Ein elektrischer Telegraf überträgt Nachrichten als Stromstöße über eine Leitung. Die Zeichen werden mit dem Morsecode verschlüsselt.",
+ so:"Morsezeichen hörst du als kurze und lange Pieptöne oder siehst sie als Lichtblitze – Punkt kurz, Strich dreimal so lang.",
+ bed:"Zum ersten Mal reisten Nachrichten schneller als jedes Pferd oder Schiff. Zeitungen, Börsen und Eisenbahnen konnten sich sofort absprechen.",
+ tipp:"SOS wurde 1906 als internationaler Notruf festgelegt, weil es leicht zu senden und zu erkennen ist. Rechne: SOS besteht aus 3 + 3 + 3 = 9 Zeichen."}},
+{id:"luftreifen",a:"verkehr",title:"Der Luftreifen",sub:"1888 John Boyd Dunlop · 1891 Michelin",
+ steps:["Früher hatten Kutschen Räder mit Eisenreifen, Fahrräder harte Vollgummireifen. Auf holprigen Straßen ruckelte und ratterte es bei jedem Stein.",
+ "1888 baut der Tierarzt John Boyd Dunlop in Belfast für das Dreirad seines Sohnes einen neuen Reifen: einen Gummischlauch voller Luft, umwickelt mit Stoff. Das Dreirad fährt plötzlich weich und schneller.",
+ "So funktioniert er: Die Luft im Reifen wirkt wie ein Kissen. Sie federt Stöße ab, und der Reifen schmiegt sich an die Straße – das gibt mehr Halt.",
+ "1891 erfinden die Brüder André und Édouard Michelin in Frankreich einen abnehmbaren Fahrradreifen – den Schlauch kann man schnell wechseln. 1895 fahren sie mit einem Auto auf Luftreifen beim Rennen Paris–Bordeaux–Paris mit.",
+ "Heute fahren Autos, Fahrräder, Motorräder und Flugzeuge auf Luftreifen. Beim Auto sind es meist rund 2 bis 3 bar Luftdruck – den sollte man regelmäßig prüfen."],
+ els:[P(0,180,24,"Vorher: Holz, Eisen, Vollgummi","mut",{e:1}),RAW(0,`<circle cx="90" cy="112" r="38" style="fill:none;stroke:var(--mut);stroke-width:8"/><circle cx="90" cy="112" r="6" style="fill:var(--tx)"/>`,{e:1}),PATH(0,"M24,160 L54,152 L74,160 L100,146 L130,158 L160,150","mut",{w:2.5,e:1}),
+ T(0,270,100,"holprig & laut","red",12,{b:1,e:1}),T(0,270,122,"jeder Stein ruckelt","mut",10,{e:1}),
+ P(1,180,24,"1888 · John Boyd Dunlop","gold",{e:2}),E(1,80,96,"👨‍⚕️",44,{e:2}),T(1,80,146,"John Boyd Dunlop","gold",11,{b:1,e:2}),T(1,80,162,"Tierarzt in Belfast","mut",9.5,{e:2}),E(1,264,90,"🚲",40,{d:.4,e:2}),T(1,264,132,"für das Dreirad","tx",10.5,{b:1,d:.4,e:2}),T(1,264,148,"seines Sohnes","mut",10,{d:.4,e:2}),
+ P(2,180,24,"Luft federt","cyan",{e:3}),G(2,"80,170 100,156 120,170","mut",1,{e:3}),RAW(2,`<circle cx="100" cy="118" r="36" style="fill:none;stroke:var(--mut);stroke-width:7"/>`,{e:3}),A(2,100,74,100,46,"red",{d:.4,e:3}),
+ G(2,"250,170 270,156 290,170","mut",1,{e:3}),RAW(2,`<path d="M270,84 a34,34 0 1 1 -1,0 Z" style="fill:var(--blk);stroke:var(--tx);stroke-width:2"/><path d="M270,96 a22,22 0 1 1 -1,0 Z" style="fill:var(--cyan);fill-opacity:.25;stroke:var(--cyan)"/>`,{e:3}),T(2,270,122,"Luft","cyan",9.5,{b:1,e:3}),
+ T(2,100,194,"Vollgummi: Stoß","red",10,{b:1,e:3}),T(2,270,194,"Luftreifen: weich","green",10,{b:1,e:3}),
+ P(3,180,24,"Vom Fahrrad zum Auto","gold",{e:4}),Ln(3,20,120,340,120,"line",{w:3,e:4}),...YR(3,60,"1888","Dunlop: Fahrrad","gold",{e:4}),...YR(3,180,"1891","Michelin: abnehmbar","blue",{d:.4,e:4}),...YR(3,300,"1895","Auto-Rennen","red",{d:.8,e:4}),
+ P(4,180,24,"Heute: Luftreifen überall","green"),...ICONROW(4,[["🚗","Auto: 2–3 bar"],["🚲","Fahrrad"],["🏍️","Motorrad"],["✈️","Flugzeug"]],86),P(4,180,188,"Reifendruck regelmäßig prüfen","cyan",{d:.8})],
+ info:{was:"Ein Luftreifen ist ein Reifen, der mit Luft gefüllt ist – früher mit einem Schlauch, heute bei Autos meist schlauchlos.",
+ so:"Drückst du auf einen aufgepumpten Reifen, gibt er etwas nach und federt zurück – genau das macht die Fahrt weich.",
+ bed:"Ohne Luftreifen wären Fahrräder unbequem und Autos kaum schnell zu fahren. Sie sorgen für Komfort, Halt und Sicherheit.",
+ tipp:"Schon 1845 hatte der Schotte Robert William Thomson einen Luftreifen angemeldet – die Idee geriet aber in Vergessenheit. Rechne: Soll 2,5 bar, Ist 2,0 bar → es fehlen 0,5 bar."}}
+);
+
+Q.push(
+ {q:"Wann wurden die ersten Brillen ungefähr gebaut?",a:["um 1285","um 1900","um 500 v. Chr.","1608"],l:"brille",ex:"Um 1285 in Italien."},
+ {q:"In welchem Land entstanden die ersten Brillen?",a:["In Italien","In Australien","In Amerika","In Grönland"],l:"brille",ex:"Wer sie genau erfunden hat, ist unbekannt."},
+ {q:"Was ist ein Lesestein?",a:["Eine Halbkugel aus Glas oder Kristall, die Schrift vergrößert","Ein Stein mit Buchstaben","Ein Buch aus Stein","Ein Schmuckstein"],l:"brille",ex:"Man legte ihn direkt auf die Schrift."},
+ {q:"Was macht eine Sammellinse in der Brille?",a:["Sie bündelt das Licht, damit das Bild auf der Netzhaut scharf wird","Sie färbt das Licht","Sie macht alles dunkler","Sie schützt vor Wind"],l:"brille",ex:"So sieht man wieder scharf."},
+ {q:"Was ist hier zu sehen?",img:"brille",st:3,a:["Eine Linse bündelt Licht auf die Netzhaut","Ein Regenbogen","Ein Fußballtor","Eine Brücke"],l:"brille",ex:"Die Lichtstrahlen treffen sich genau auf der Netzhaut."},
+ {q:"Seit wann haben Brillen Bügel über den Ohren?",a:["seit etwa 1730","seit 1285","seit 1950","seit 2000"],l:"brille",ex:"Vorher hielt man sie vor die Augen oder klemmte sie auf die Nase."},
+ {q:"Rechne: Eine Linse hat 0,5 m Brennweite. Wie viele Dioptrien sind das? (1 ÷ Brennweite)",a:["2","0,5","5","1"],l:"brille",ex:"1 : 0,5 = 2 Dioptrien."},
+ {q:"Wer beantragte 1608 ein Patent auf das Fernrohr?",a:["Hans Lipperhey","Galileo Galilei","Isaac Newton","Johannes Kepler"],l:"fernrohr",ex:"Ein Brillenmacher aus Middelburg."},
+ {q:"Was entdeckte Galileo 1610 mit seinem Fernrohr?",a:["Monde des Jupiter","Bakterien","Röntgenstrahlen","Elektronen"],l:"fernrohr",ex:"Dazu Mondkrater und die Phasen der Venus."},
+ {q:"Wie viele Jupitermonde entdeckte Galileo?",a:["4","1","79","12"],l:"fernrohr",ex:"Man nennt sie heute die Galileischen Monde."},
+ {q:"Was baute Isaac Newton 1668?",a:["Das erste Spiegelteleskop","Die erste Brille","Das erste Mikroskop","Das erste Telefon"],l:"fernrohr",ex:"Ein Spiegel sammelt das Licht."},
+ {q:"Was ist hier zu sehen?",img:"fernrohr",st:2,a:["Jupiter mit vier Monden","Ein Sonnenaufgang","Eine Orange mit Kernen","Ein Atom"],l:"fernrohr",ex:"So sah Galileo den Jupiter im Fernrohr."},
+ {q:"Welches Weltraumteleskop startete 2021?",a:["James Webb","Hubble","Sputnik","Apollo"],l:"fernrohr",ex:"Hubble ist schon seit 1990 im All."},
+ {q:"Rechne: Lipperheys Patentantrag war 1608, James Webb startete 2021. Wie viele Jahre liegen dazwischen?",a:["413","313","403","513"],l:"fernrohr",ex:"2021 − 1608 = 413 Jahre."},
+ {q:"Wofür nutzte man Newcomens Dampfmaschine von 1712?",a:["Um Wasser aus Bergwerken zu pumpen","Um Autos anzutreiben","Um Brot zu backen","Um Strom zu erzeugen"],l:"dampfmaschine",ex:"Die Kohlebergwerke liefen voll Grundwasser."},
+ {q:"Was verbesserte James Watt 1769?",a:["Ein getrennter Kondensator – die Maschine braucht viel weniger Kohle","Er erfand das Rad","Er machte sie elektrisch","Er baute sie aus Holz"],l:"dampfmaschine",ex:"Nur noch etwa ein Viertel der Kohle."},
+ {q:"Welche Einheit ist nach James Watt benannt?",a:["Watt (Leistung)","Volt","Hertz","Meter"],l:"dampfmaschine",ex:"Jede Glühbirne und jeder Föhn hat eine Watt-Angabe."},
+ {q:"Wie bewegt Dampf die Maschine?",a:["Er drückt einen Kolben hin und her","Er dreht einen Propeller in der Luft","Er zieht an einem Seil","Er schmilzt Eisen"],l:"dampfmaschine",ex:"Über eine Stange wird daraus eine Drehung."},
+ {q:"Was ist hier zu sehen?",img:"dampfmaschine",st:3,a:["Dampf bewegt Kolben und Schwungrad","Eine Waschmaschine","Ein Fahrrad","Ein Kühlschrank"],l:"dampfmaschine",ex:"Kessel, Zylinder mit Kolben und Schwungrad."},
+ {q:"Welche Zeit begann mit der Dampfmaschine?",a:["Die Industrielle Revolution","Die Steinzeit","Das Mittelalter","Das Digitalzeitalter"],l:"dampfmaschine",ex:"Fabriken, Eisenbahnen und Dampfschiffe veränderten die Welt."},
+ {q:"Rechne: 1 kW sind etwa 1,36 PS. Wie viele PS hat ein Motor mit 100 kW ungefähr?",a:["136 PS","100 PS","74 PS","1.360 PS"],l:"dampfmaschine",ex:"100 × 1,36 = 136 PS."},
+ {q:"Wer baute 1804 die erste Lokomotive auf Schienen?",a:["Richard Trevithick","George Stephenson","James Watt","Carl Benz"],l:"dampflok",ex:"In Wales."},
+ {q:"Wann fuhr die erste Eisenbahn in Deutschland?",a:["Am 7. Dezember 1835","1804","1900","1879"],l:"dampflok",ex:"Von Nürnberg nach Fürth."},
+ {q:"Wie hieß die erste deutsche Dampflok?",a:["Adler","Rocket","Falke","Blitz"],l:"dampflok",ex:"Ein Nachbau steht im DB Museum Nürnberg."},
+ {q:"Zwischen welchen Städten fuhr die erste deutsche Eisenbahn?",a:["Nürnberg und Fürth","München und Augsburg","Berlin und Potsdam","Landshut und Regensburg"],l:"dampflok",ex:"Rund 6 Kilometer weit."},
+ {q:"Was ist hier zu sehen?",img:"dampflok",st:2,a:["Eine Dampflokomotive","Ein Bus","Ein Schiff","Ein Traktor"],l:"dampflok",ex:"Kessel, Schornstein, Führerhaus und große Räder."},
+ {q:"Was treibt die Räder einer Dampflok an?",a:["Dampf drückt Kolben, Stangen bewegen die Räder","Pferde","Elektromotoren","Segel"],l:"dampflok",ex:"Feuer → Kessel → Dampf → Kolben → Räder."},
+ {q:"Rechne: Der ICE fährt 300 km/h, die „Rocket“ fuhr 47 km/h. Wie viel mal schneller ist der ICE ungefähr?",a:["≈ 6-mal","≈ 2-mal","≈ 60-mal","≈ 30-mal"],l:"dampflok",ex:"300 : 47 ≈ 6,4."},
+ {q:"Wer erfand 1826 das Reibzündholz?",a:["John Walker","Benjamin Franklin","Thomas Edison","Carl von Linde"],l:"streichholz",ex:"Ein englischer Apotheker."},
+ {q:"Welchen Beruf hatte John Walker?",a:["Apotheker","Bäcker","Lehrer","Schmied"],l:"streichholz",ex:"Er kannte sich mit Chemikalien aus."},
+ {q:"Warum waren Streichhölzer mit weißem Phosphor gefährlich?",a:["Weißer Phosphor ist giftig","Sie waren zu teuer","Sie brannten nicht","Sie waren zu schwer"],l:"streichholz",ex:"Viele Arbeiter in den Fabriken wurden krank."},
+ {q:"Wer erfand 1844 das Sicherheitszündholz?",a:["Gustaf Erik Pasch","John Walker","Alfred Nobel","Werner von Siemens"],l:"streichholz",ex:"Ein Schwede."},
+ {q:"Wo sitzt beim Sicherheitszündholz der rote Phosphor?",a:["Auf der Reibfläche der Schachtel","Im Holz","Im Zündkopf","Nirgends"],l:"streichholz",ex:"Darum zündet es nur an der Schachtel."},
+ {q:"Was ist hier zu sehen?",img:"streichholz",st:2,a:["Wie ein Streichholz zündet: Reibung, Wärme, Feuer","Ein Wetterbericht","Ein Kochrezept","Ein Ampelplan"],l:"streichholz",ex:"Reibung erzeugt Wärme, der Zündkopf entzündet sich."},
+ {q:"Rechne: 3 Schachteln mit je 40 Streichhölzern. Wie viele sind das zusammen?",a:["120","43","80","160"],l:"streichholz",ex:"3 × 40 = 120."},
+ {q:"Wer entwickelte ab 1837 den elektrischen Telegrafen mit Morsecode?",a:["Samuel Morse","Alexander Graham Bell","Guglielmo Marconi","Thomas Edison"],l:"telegraf",ex:"Zusammen mit Alfred Vail."},
+ {q:"Welchen Beruf hatte Samuel Morse eigentlich?",a:["Maler","Arzt","Bäcker","Pilot"],l:"telegraf",ex:"Er war ein bekannter Kunstmaler."},
+ {q:"Woraus besteht der Morsecode?",a:["Aus kurzen und langen Zeichen – Punkten und Strichen","Aus Farben","Aus Bildern","Aus Noten"],l:"telegraf",ex:"Ein Strich ist dreimal so lang wie ein Punkt."},
+ {q:"Wie lautet der Notruf SOS im Morsecode?",a:["· · · — — — · · ·","— — — · · · — — —","· — · — · —","· · · · · ·"],l:"telegraf",ex:"S = drei Punkte, O = drei Striche."},
+ {q:"Was ist hier zu sehen?",img:"telegraf",st:2,a:["Ein Telegraf schreibt Morsezeichen auf Papier","Eine Nähmaschine","Ein Klavier","Eine Kasse"],l:"telegraf",ex:"Taste → Leitung → Magnet → Papierstreifen."},
+ {q:"Wann schickte Morse die erste Nachricht von Washington nach Baltimore?",a:["1844","1794","1900","1969"],l:"telegraf",ex:"Am 24. Mai 1844."},
+ {q:"Rechne: Aus wie vielen einzelnen Zeichen besteht SOS im Morsecode?",a:["9","3","6","12"],l:"telegraf",ex:"3 Punkte + 3 Striche + 3 Punkte = 9."},
+ {q:"Wer baute 1888 einen Luftreifen für das Dreirad seines Sohnes?",a:["John Boyd Dunlop","André Michelin","Carl Benz","Karl Drais"],l:"luftreifen",ex:"Ein Tierarzt aus Belfast."},
+ {q:"Welchen Beruf hatte John Boyd Dunlop?",a:["Tierarzt","Bäcker","Lokführer","Maler"],l:"luftreifen",ex:"Er war Tierarzt in Belfast."},
+ {q:"Was macht ein Luftreifen besser als ein Vollgummireifen?",a:["Er federt Stöße ab und gibt mehr Halt","Er ist schwerer","Er ist lauter","Er braucht keine Pflege"],l:"luftreifen",ex:"Die Luft wirkt wie ein Kissen."},
+ {q:"Was erfanden die Brüder Michelin 1891?",a:["Einen abnehmbaren Fahrradreifen","Das Auto","Den Motor","Die Fahrradkette"],l:"luftreifen",ex:"Den Schlauch konnte man schnell wechseln."},
+ {q:"Was ist hier zu sehen?",img:"luftreifen",st:2,a:["Vollgummi gegen Luftreifen auf einem Hügel","Zwei Donuts","Zwei Uhren","Zwei Planeten"],l:"luftreifen",ex:"Links ein harter Stoß, rechts federt die Luft."},
+ {q:"Wer hatte schon 1845 einen Luftreifen angemeldet?",a:["Robert William Thomson","John Boyd Dunlop","Gottlieb Daimler","Rudolf Diesel"],l:"luftreifen",ex:"Die Idee geriet aber in Vergessenheit."},
+ {q:"Rechne: Empfohlen sind 2,5 bar, im Reifen sind 2,0 bar. Wie viel fehlt?",a:["0,5 bar","2 bar","4,5 bar","0,05 bar"],l:"luftreifen",ex:"2,5 − 2,0 = 0,5 bar."}
+);
+PAKETE.push({id:"p8",icon:"🚂",name:"Dampf, Glas & Funken",tag:"PAKET 8",ids:["brille","fernrohr","dampfmaschine","dampflok","streichholz","telegraf","luftreifen"],c:"orange"});
 L.sort((a,b)=>{const ix=id=>{let n=0;for(const p of PAKETE){const k=p.ids.indexOf(id);if(k>=0)return n+k;n+=p.ids.length}return 999};return ix(a.id)-ix(b.id)});
 
 /* ---------- Hilfen ---------- */
