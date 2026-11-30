@@ -168,7 +168,7 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
    </select></label>
   </header>
   <div id="view"></div>
-  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 29. November 2026 · Paket 1–8 · 42 Erfindungen</footer>
+  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 30. November 2026 · Paket 1–9 · alle 48 Erfindungen</footer>
  </main>
 </div>
 <script>
@@ -1514,6 +1514,182 @@ Q.push(
 PAKETE.push({id:"p8",icon:"🚂",name:"Dampf, Glas & Funken",tag:"PAKET 8",ids:["brille","fernrohr","dampfmaschine","dampflok","streichholz","telegraf","luftreifen"],c:"orange"});
 L.sort((a,b)=>{const ix=id=>{let n=0;for(const p of PAKETE){const k=p.ids.indexOf(id);if(k>=0)return n+k;n+=p.ids.length}return 999};return ix(a.id)-ix(b.id)});
 
+/* ---------- Paket 9 ---------- */
+(function(){const ids={8:"solarzelle",28:"reissverschluss",40:"herzschrittmacher",41:"rechenmaschine",45:"chipkarte",46:"mp3"};PLAN.forEach(p=>{if(ids[p.nr])p.id=ids[p.nr]})})();
+function zehner(lt){const n=95+Math.floor(lt*2.2)%10,d=[Math.floor(n/100)%10,Math.floor(n/10)%10,n%10],labs=["Hunderter","Zehner","Einer"];let o="";
+ d.forEach((v,i)=>{const x=80+i*100;o+=`<circle cx="${x}" cy="104" r="38" style="fill:var(--panel2);stroke:var(--gold);stroke-width:3"/>`;
+  for(let k=0;k<10;k++){const a=k*36*Math.PI/180;o+=`<rect x="${(x+40*Math.sin(a)-3).toFixed(1)}" y="${(104-40*Math.cos(a)-3).toFixed(1)}" width="6" height="6" rx="1" style="fill:var(--gold)"/>`}
+  o+=`<text x="${x}" y="116" text-anchor="middle" style="fill:var(--tx);font-size:32px;font-weight:800;font-family:ui-monospace,Consolas,monospace">${v}</text><text x="${x}" y="160" text-anchor="middle" style="fill:var(--mut);font-size:10px">${labs[i]}</text>`});
+ if(d[2]===0)o+=`<path d="M262,70 Q230,40 200,70" style="fill:none;stroke:var(--red);stroke-width:2.5"/><text x="231" y="44" text-anchor="middle" style="fill:var(--red);font-size:11px;font-weight:700">+1</text>`+(d[1]===0?`<path d="M162,70 Q130,40 100,70" style="fill:none;stroke:var(--red);stroke-width:2.5"/><text x="131" y="44" text-anchor="middle" style="fill:var(--red);font-size:11px;font-weight:700">+1</text>`:"");
+ return o}
+function zipper(lt){const sy=60+110*(.5-.5*Math.cos(lt*1.4));let o="";
+ for(let y=44;y<=196;y+=8){const k=Math.round(y/8)%2;if(y<sy){const off=(sy-y)*.45;o+=`<rect x="${(160-off-10).toFixed(1)}" y="${y}" width="12" height="6" rx="2" style="fill:var(--gold)"/><rect x="${(200+off-2).toFixed(1)}" y="${y+4}" width="12" height="6" rx="2" style="fill:var(--gold)"/>`}
+  else o+=`<rect x="${k?168:178}" y="${y}" width="14" height="6" rx="2" style="fill:var(--gold)"/>`}
+ o+=`<path d="M${(160-(sy-44)*.45-14).toFixed(1)},44 L160,${sy.toFixed(1)} L160,200 M${(214+(sy-44)*.45).toFixed(1)},44 L200,${sy.toFixed(1)} L200,200" style="fill:none;stroke:var(--blue);stroke-width:5;opacity:.5"/>`;
+ o+=`<rect x="164" y="${(sy-12).toFixed(1)}" width="32" height="26" rx="6" style="fill:var(--mut);stroke:var(--tx);stroke-width:2"/><rect x="174" y="${(sy+12).toFixed(1)}" width="12" height="20" rx="4" style="fill:var(--mut);stroke:var(--tx)"/>`;return o}
+function ekg(lt){const x0=20,w=320,y0=110;let d="";const sh=(lt*120)%160;
+ for(let x=0;x<=w;x+=2){const ph=((x+sh)%160);let y=0;if(ph>60&&ph<66)y=-8;else if(ph>=70&&ph<74)y=10;else if(ph>=74&&ph<80)y=-46;else if(ph>=80&&ph<86)y=18;else if(ph>=100&&ph<116)y=-8*Math.sin((ph-100)/16*Math.PI);d+=(d?"L":"M")+(x0+x)+","+(y0+y)}
+ return `<path d="${d}" style="fill:none;stroke:var(--green);stroke-width:2.5"/>`}
+function spektrum(lt){let o="";const H=[];for(let k=0;k<16;k++)H.push(20+60*Math.abs(Math.sin(k*1.7+lt*1.5))*(.6+.4*Math.sin(k*.9)));
+ H.forEach((h,k)=>{const nb=Math.max(H[k-1]||0,H[k+1]||0),weg=h<nb*.55;const x=24+k*20;o+=`<rect x="${x}" y="${(170-h).toFixed(1)}" width="14" height="${h.toFixed(1)}" rx="2" style="fill:var(--${weg?"mut":"cyan"});fill-opacity:${weg?.25:.85};${weg?"stroke:var(--red);stroke-dasharray:3 2":""}"/>`});
+ return o+`<line x1="20" y1="170" x2="340" y2="170" style="stroke:var(--line);stroke-width:2"/>`}
+
+L.push(
+{id:"rechenmaschine",a:"computer",title:"Die Rechenmaschine",sub:"1623 Wilhelm Schickard · 1642 Pascal · 1673 Leibniz",
+ steps:["Früher wurde alles von Hand gerechnet – im Kopf, auf Papier oder mit dem Abakus. Lange Zahlentabellen für Sterne, Steuern oder Schiffe kosteten Wochen und enthielten oft Fehler.",
+ "1623 baut der Tübinger Professor Wilhelm Schickard eine „Rechenuhr“, die mit Zahnrädern addieren und subtrahieren kann. Er beschreibt sie in einem Brief an den Astronomen Johannes Kepler. Das Original verbrennt schon 1624.",
+ "Der wichtigste Trick ist der Zehnerübertrag: Dreht sich das Einer-Rad von 9 auf 0, schiebt ein kleiner Zahn das Zehner-Rad automatisch um eins weiter – genau wie beim schriftlichen Addieren.",
+ "1642 baut Blaise Pascal für seinen Vater, einen Steuerbeamten, die „Pascaline“. 1673 stellt Gottfried Wilhelm Leibniz eine Maschine mit Staffelwalze vor, die alle vier Grundrechenarten kann. Ab 1820 werden Rechenmaschinen in Serie gebaut.",
+ "Mechanische Rechenmaschinen waren bis in die 1970er-Jahre in Büros üblich. Dann kamen elektronische Taschenrechner – und heute rechnet jeder Computer Milliarden Mal schneller."],
+ els:[P(0,180,24,"Vorher: alles von Hand","mut",{e:1}),...ICONROW(0,[["🧮","Abakus"],["✍️","Papier & Stift"],["📚","Zahlentabellen"]],92,{e:1}),T(0,180,186,"lange Rechnungen – viele Fehler","red",11,{b:1,e:1}),
+ P(1,180,24,"1623 · Wilhelm Schickard","gold",{e:2}),E(1,80,96,"👨‍🏫",44,{e:2}),T(1,80,146,"Wilhelm Schickard","gold",11,{b:1,e:2}),T(1,80,162,"Professor in Tübingen","mut",9.5,{e:2}),
+ R(1,180,60,166,90,"gold",.1,{r:12,st:"gold",d:.4,e:2}),T(1,263,86,"„Rechenuhr“","tx",12,{b:1,d:.4,e:2}),T(1,263,106,"Brief an Kepler","mut",10,{d:.4,e:2}),T(1,263,130,"Original verbrannt 1624","red",10,{b:1,d:.8,e:2}),
+ P(2,180,22,"Der Zehnerübertrag","cyan",{e:3}),FN(2,zehner,{e:3}),T(2,180,196,"9 → 0: das nächste Rad dreht sich um eins weiter","tx",10,{b:1,e:3}),
+ P(3,180,24,"Immer besser","gold",{e:4}),Ln(3,18,120,342,120,"line",{w:3,e:4}),...YR(3,50,"1623","Rechenuhr","gold",{e:4}),...YR(3,140,"1642","Pascaline","blue",{d:.3,e:4}),...YR(3,230,"1673","Staffelwalze","violet",{d:.6,e:4}),...YR(3,318,"1820","in Serie","green",{d:.9,e:4}),
+ T(3,180,176,"Leibniz: alle vier Grundrechenarten","mut",10,{d:.6,e:4}),
+ P(4,180,24,"Vom Zahnrad zum Computer","green"),...ICONROW(4,[["⚙️","mechanisch bis 1970er"],["🔢","Taschenrechner"],["💻","Computer"]],92),P(4,180,190,"Heute Milliarden Rechnungen pro Sekunde","cyan",{d:.8})],
+ info:{was:"Eine mechanische Rechenmaschine rechnet mit Zahnrädern: Jedes Rad steht für eine Stelle (Einer, Zehner, Hunderter …).",
+ so:"Typisch sind Kurbeln, Drehräder mit den Ziffern 0 bis 9 und kleine Fenster, in denen das Ergebnis erscheint.",
+ bed:"Rechenmaschinen nahmen Menschen mühsame Rechenarbeit ab und machten Ergebnisse zuverlässiger. Sie sind die Urgroßeltern des Computers.",
+ tipp:"Leibniz beschrieb auch das Binärsystem mit 0 und 1, mit dem heute jeder Computer rechnet. Rechne: Bei 999 + 1 gibt es drei Zehnerüberträge – Ergebnis 1.000."}},
+{id:"reissverschluss",a:"haushalt",title:"Der Reißverschluss",sub:"1893 Whitcomb Judson · 1913 Gideon Sundback",
+ steps:["Früher schloss man Schuhe, Kleider und Taschen mit Knöpfen, Haken und Schnürsenkeln. Hohe Knöpfstiefel zu schließen dauerte lange – manchmal brauchte man dafür sogar einen Knöpfhaken.",
+ "1893 zeigt der Amerikaner Whitcomb Judson in Chicago seinen „Clasp Locker“ – eine Reihe von Haken und Ösen mit einem Schieber, gedacht für Schuhe. Die Idee ist gut, aber der Verschluss klemmt oft oder springt auf.",
+ "Der schwedische Ingenieur Gideon Sundback verbessert die Erfindung. 1913 hat er die Lösung: viele kleine Zähnchen, die genau ineinandergreifen. 1917 bekommt er das Patent.",
+ "So funktioniert er: Der Schieber drückt die Zähnchen von links und rechts schräg zusammen – jedes Häkchen greift in die Mulde des gegenüberliegenden. Beim Öffnen trennt ein Keil im Schieber sie wieder.",
+ "Den Namen „Zipper“ gibt 1923 eine Firma für Gummistiefel. Heute stecken Reißverschlüsse in Jeans, Jacken, Taschen, Rucksäcken und Zelten – jedes Jahr werden Milliarden davon hergestellt."],
+ els:[P(0,180,24,"Vorher: Knöpfe & Haken","mut",{e:1}),...ICONROW(0,[["🥾","Knöpfstiefel"],["🧥","Knöpfe"],["⏳","dauert lange"]],92,{e:1}),
+ P(1,180,24,"1893 · Whitcomb Judson","gold",{e:2}),E(1,80,96,"👨‍💼",44,{e:2}),T(1,80,146,"Whitcomb Judson","gold",11,{b:1,e:2}),T(1,80,162,"Chicago, USA","mut",9.5,{e:2}),
+ R(1,180,60,166,90,"gold",.1,{r:12,st:"gold",d:.4,e:2}),T(1,263,86,"„Clasp Locker“","tx",12,{b:1,d:.4,e:2}),T(1,263,106,"für Schuhe gedacht","mut",10,{d:.4,e:2}),T(1,263,130,"klemmt oft","red",11,{b:1,d:.8,e:2}),
+ P(2,180,24,"1913 · Gideon Sundback","gold",{e:3}),E(2,80,96,"👨‍🔧",44,{e:3}),T(2,80,146,"Gideon Sundback","gold",11,{b:1,e:3}),T(2,80,162,"Ingenieur aus Schweden","mut",9.5,{e:3}),
+ R(2,180,60,166,90,"green",.1,{r:12,st:"green",d:.4,e:3}),T(2,263,86,"kleine Zähnchen","tx",11,{b:1,d:.4,e:3}),T(2,263,106,"greifen ineinander","mut",10,{d:.4,e:3}),T(2,263,130,"Patent 1917","green",11,{b:1,d:.8,e:3}),
+ P(3,80,24,"Zu und auf","cyan",{e:4}),FN(3,zipper,{e:4}),T(3,290,90,"Schieber drückt","tx",10.5,{b:1,e:4}),T(3,290,106,"die Zähnchen","tx",10.5,{b:1,e:4}),T(3,290,122,"zusammen","tx",10.5,{b:1,e:4}),T(3,290,152,"Keil trennt sie","mut",10,{e:4}),T(3,290,166,"beim Öffnen","mut",10,{e:4}),
+ P(4,180,24,"Heute überall","green"),...ICONROW(4,[["👖","Jeans"],["🧥","Jacken"],["🎒","Rucksäcke"],["⛺","Zelte"]],86),P(4,180,188,"Name „Zipper“ seit 1923","gold",{d:.8})],
+ info:{was:"Ein Reißverschluss verbindet zwei Stoffkanten mit vielen kleinen Zähnchen, die ein Schieber ineinanderdrückt oder trennt.",
+ so:"Jedes Zähnchen hat oben einen kleinen Buckel und unten eine Mulde – so hakt es sich im gegenüberliegenden Zähnchen fest.",
+ bed:"Kleidung, Taschen und Schuhe lassen sich in einer Sekunde öffnen und schließen. Eine kleine Erfindung, die jeder jeden Tag benutzt.",
+ tipp:"Rechne: Ein 60 cm langer Reißverschluss mit einem Zähnchen alle 5 mm hat auf jeder Seite 600 : 5 = 120 Zähnchen."}},
+{id:"solarzelle",a:"strom",title:"Die Solarzelle",sub:"1839 Becquerel · 1954 Bell Labs",
+ steps:["1839 entdeckt der erst 19-jährige Franzose Edmond Becquerel bei einem Versuch: Licht kann elektrischen Strom erzeugen. Man nennt das den photovoltaischen Effekt – Strom aus Licht.",
+ "Am 25. April 1954 stellen Daryl Chapin, Calvin Fuller und Gerald Pearson bei den Bell Labs in den USA die erste brauchbare Solarzelle aus Silizium vor. Sie wandelt rund 6 % des Sonnenlichts in Strom um.",
+ "So funktioniert sie: Eine Solarzelle hat zwei Schichten aus Silizium. Licht trifft auf die Zelle und stößt Elektronen an. Weil die beiden Schichten verschieden sind, fließen die Elektronen nur in eine Richtung – über einen Draht, und eine Lampe leuchtet.",
+ "1958 fliegt der Satellit Vanguard 1 mit Solarzellen ins All – er kreist bis heute um die Erde. Im Weltall sind Solarzellen ideal: Die Sonne scheint immer.",
+ "Heute wandeln Solarmodule über 20 % des Lichts in Strom um. Sie liegen auf Dächern, hängen als Balkonkraftwerk am Geländer und versorgen Satelliten und Taschenrechner – ganz ohne Abgase."],
+ els:[P(0,180,24,"1839 · Edmond Becquerel","gold",{e:1}),E(0,80,96,"👨‍🔬",44,{e:1}),T(0,80,146,"Edmond Becquerel","gold",11,{b:1,e:1}),T(0,80,162,"erst 19 Jahre alt","mut",9.5,{e:1}),
+ E(0,232,92,"☀️",34,{d:.4,e:1}),A(0,256,92,286,92,"gold",{d:.6,e:1}),E(0,308,92,"⚡",30,{d:.8,e:1}),T(0,270,136,"Licht erzeugt Strom!","green",11,{b:1,d:.8,e:1}),
+ P(1,180,24,"25. April 1954 · Bell Labs","gold",{e:2}),...[60,105,150].map((x,i)=>E(1,x,90,"👨‍🔬",30,{d:.2*i,e:2})),T(1,105,128,"Chapin · Fuller · Pearson","gold",10,{b:1,e:2}),
+ R(1,196,60,150,86,"blue",.1,{r:12,st:"blue",d:.6,e:2}),T(1,271,88,"Silizium-Solarzelle","tx",11,{b:1,d:.6,e:2}),T(1,271,114,"≈ 6 % Wirkungsgrad","gold",11,{b:1,m:1,d:.9,e:2}),
+ P(2,220,24,"Licht → Strom","cyan",{e:3}),E(2,40,40,"☀️",34,{e:3}),R(2,110,100,120,22,"blue",.5,{r:2,e:3}),R(2,110,122,120,22,"red",.45,{r:2,e:3}),T(2,170,115,"n-Schicht","white",9,{b:1,e:3}),T(2,170,137,"p-Schicht","white",9,{b:1,e:3}),
+ ...[0,1,2].map(k=>FL(2,[[56+k*6,56],[130+k*40,98]],"gold",{n:3,dur:1.2,lag:.3*k,e:3})),PATH(2,"M230,108 L300,108 L300,128 M300,156 L300,186 L80,186 L80,133 L110,133","mut",{w:2,e:3}),
+ FL(2,[[230,108],[300,108],[300,130]],"cyan",{n:4,dur:1.2,d:.4,e:3}),C(2,300,142,14,"gold",.3,{d:.6,e:3}),E(2,300,142,"💡",20,{d:.6,e:3}),T(2,180,206,"Licht stößt Elektronen an → Strom fließt","tx",10,{b:1,e:3}),
+ P(3,180,24,"1958: Strom im Weltall","gold",{e:4}),E(3,90,92,"🛰️",44,{e:4}),T(3,90,140,"Vanguard 1","gold",11,{b:1,e:4}),T(3,90,156,"kreist noch heute","mut",9.5,{e:4}),
+ E(3,262,82,"☀️",30,{d:.4,e:4}),T(3,262,120,"Im All scheint","tx",10.5,{b:1,d:.4,e:4}),T(3,262,136,"die Sonne immer","tx",10.5,{b:1,d:.4,e:4}),
+ P(4,180,24,"Heute: über 20 % Wirkungsgrad","green"),...ICONROW(4,[["🏠","Hausdach"],["🔌","Balkonkraftwerk"],["🛰️","Satelliten"],["🧮","Taschenrechner"]],86),P(4,180,188,"Strom ohne Abgase","cyan",{d:.8})],
+ info:{was:"Eine Solarzelle wandelt Sonnenlicht direkt in elektrischen Strom um. Viele Zellen zusammen ergeben ein Solarmodul.",
+ so:"Solarmodule erkennst du an den dunkelblauen oder schwarzen Flächen mit feinen Silberlinien – auf Dächern, Balkonen oder Feldern.",
+ bed:"Solarzellen liefern sauberen Strom aus Sonnenlicht. Sie sind heute eine der wichtigsten Energiequellen für die Zukunft.",
+ tipp:"Eine einzelne Solarzelle liefert nur rund 0,5 Volt. Rechne: 60 Zellen hintereinander ergeben 60 × 0,5 V = 30 V."}},
+{id:"herzschrittmacher",a:"medizin",title:"Der Herzschrittmacher",sub:"8. Oktober 1958 · Elmqvist & Senning · Stockholm",
+ steps:["Unser Herz schlägt, weil ein natürlicher Taktgeber im Herzen kleine elektrische Impulse aussendet – etwa 60- bis 80-mal pro Minute. Ist dieser Taktgeber gestört, schlägt das Herz zu langsam oder setzt aus.",
+ "In den 1950er-Jahren gibt es erste Herzschrittmacher – aber groß, außerhalb des Körpers und mit Kabel zur Steckdose. Die Patienten können damit kaum herumlaufen.",
+ "Am 8. Oktober 1958 setzt der Chirurg Åke Senning in Stockholm den ersten Herzschrittmacher in einen Menschen ein. Gebaut hat ihn der Ingenieur Rune Elmqvist. Der Patient Arne Larsson lebt danach noch über 40 Jahre.",
+ "So hilft er: Ein kleines Gerät mit Batterie sitzt unter der Haut. Ein dünnes Kabel, die Elektrode, führt ins Herz. Schlägt das Herz zu langsam, gibt der Schrittmacher einen winzigen Stromimpuls – und das Herz schlägt.",
+ "Heute ist ein Schrittmacher kleiner als eine Streichholzschachtel, die Batterie hält rund 10 Jahre, und der Arzt kann ihn per Funk prüfen. Es gibt sogar kabellose Mini-Schrittmacher, die direkt im Herzen sitzen."],
+ els:[P(0,180,24,"Das Herz schlägt durch Strom","cyan",{e:1}),E(0,50,70,"❤️",28,{e:1}),FN(0,ekg,{e:1}),T(0,180,170,"Taktgeber im Herzen: 60–80 Schläge pro Minute","tx",10,{b:1,e:1}),
+ P(1,180,24,"1950er: groß und außen","mut",{e:2}),R(1,40,60,120,90,"mut",.35,{r:8,st:"tx",e:2}),...[0,1,2].map(k=>C(1,70+k*30,90,8,"panel2",1,{st:"tx",e:2})),R(1,60,118,80,14,"cyan",.4,{r:2,e:2}),
+ PATH(1,"M160,120 Q190,170 220,130","tx",{w:2,e:2}),E(1,240,124,"🔌",26,{e:2}),T(1,262,80,"Kabel zur Steckdose","red",10.5,{b:1,e:2}),T(1,262,100,"kaum beweglich","mut",10,{e:2}),
+ P(2,180,24,"8. Oktober 1958 · Stockholm","gold",{e:3}),E(2,60,92,"👨‍🔧",34,{e:3}),T(2,60,128,"Rune Elmqvist","gold",10,{b:1,e:3}),T(2,60,142,"Ingenieur","mut",9,{e:3}),E(2,160,92,"👨‍⚕️",34,{e:3}),T(2,160,128,"Åke Senning","gold",10,{b:1,e:3}),T(2,160,142,"Chirurg","mut",9,{e:3}),
+ R(2,214,60,132,90,"green",.1,{r:12,st:"green",d:.5,e:3}),T(2,280,86,"Arne Larsson","tx",11,{b:1,d:.5,e:3}),T(2,280,106,"erster Patient","mut",10,{d:.5,e:3}),T(2,280,130,"lebte noch 40+ Jahre","green",10,{b:1,d:.9,e:3}),
+ P(3,180,24,"So hilft er","cyan",{e:4}),E(3,110,124,"🫀",64,{e:4}),R(3,240,56,58,40,"mut",.6,{r:12,st:"tx",e:4}),T(3,269,80,"🔋","tx",14,{e:4}),PATH(3,"M240,80 Q170,70 130,112","cyan",{w:2.5,e:4}),FL(3,[[240,80],[190,74],[130,112]],"gold",{n:2,dur:1,r:4,e:4}),
+ T(3,280,122,"Elektrode","cyan",10,{b:1,e:4}),T(3,280,138,"bis ins Herz","mut",10,{e:4}),T(3,280,166,"Batterie ≈ 10 Jahre","gold",10,{b:1,e:4}),
+ P(4,180,24,"Heute: klein & per Funk","green"),...ICONROW(4,[["📦","kleiner als eine Streichholzschachtel"],["🔋","≈ 10 Jahre Batterie"],["📡","Kontrolle per Funk"]].map(([a,b])=>[a,b.length>22?"kleiner als Schachtel":b]),92),P(4,180,190,"Millionen Menschen leben damit","cyan",{d:.8})],
+ info:{was:"Ein Herzschrittmacher ist ein kleines medizinisches Gerät, das mit winzigen elektrischen Impulsen dafür sorgt, dass das Herz regelmäßig schlägt.",
+ so:"Er sitzt meist unter der Haut unterhalb des Schlüsselbeins. Patienten haben einen Ausweis dabei, weil Sicherheitsschleusen am Flughafen reagieren können.",
+ bed:"Menschen mit zu langsamem Herzschlag können damit ganz normal leben, arbeiten und Sport treiben.",
+ tipp:"Rechne: Bei 70 Schlägen pro Minute schlägt ein Herz 70 × 60 = 4.200-mal pro Stunde – über 100.000-mal am Tag."}},
+{id:"chipkarte",a:"computer",title:"Die Chipkarte",sub:"1968/69 Jürgen Dethloff & Helmut Gröttrup",
+ steps:["Früher bezahlte man mit Bargeld oder Schecks. Zum Telefonieren in der Telefonzelle brauchte man passende Münzen.",
+ "Ende der 1960er-Jahre melden die deutschen Ingenieure Jürgen Dethloff und Helmut Gröttrup eine Idee zum Patent an: eine Plastikkarte mit einem eingebauten Mikrochip. Das Patent wird erst 1982 erteilt.",
+ "So funktioniert sie: Unter den goldenen Kontakten sitzt ein winziger Chip. Er speichert Daten verschlüsselt und kann selbst rechnen. Mit der Geheimzahl (PIN) beweist man, dass die Karte einem gehört.",
+ "1974 meldet der Franzose Roland Moreno eine Speicherkarte an. 1991 kommt die erste SIM-Karte fürs Handy – geliefert von Giesecke+Devrient aus München. In Deutschland folgen 1996 die Geldkarte und 2015 die Gesundheitskarte für alle.",
+ "Heute steckt ein Chip in Bankkarten, SIM-Karten, Gesundheitskarten und Personalausweisen. Viele Karten funktionieren sogar kontaktlos – einfach ans Lesegerät halten."],
+ els:[P(0,180,24,"Vorher: Bargeld & Münzen","mut",{e:1}),...ICONROW(0,[["💶","Bargeld"],["📝","Schecks"],["🪙","Münzen fürs Telefon"]],92,{e:1}),
+ P(1,180,24,"1968/69 · Dethloff & Gröttrup","gold",{e:2}),E(1,60,92,"👨‍🔬",36,{e:2}),E(1,110,92,"👨‍🔬",36,{e:2}),T(1,85,134,"Jürgen Dethloff","gold",10,{b:1,e:2}),T(1,85,148,"Helmut Gröttrup","gold",10,{b:1,e:2}),
+ R(1,190,60,156,90,"gold",.1,{r:12,st:"gold",d:.4,e:2}),T(1,268,86,"Karte mit Mikrochip","tx",11,{b:1,d:.4,e:2}),T(1,268,106,"aus Deutschland","mut",10,{d:.4,e:2}),T(1,268,130,"Patent erst 1982","green",10.5,{b:1,d:.8,e:2}),
+ P(2,180,24,"Der Chip in der Karte","cyan",{e:3}),R(2,30,50,170,108,"blue",.35,{r:12,st:"tx",e:3}),R(2,52,78,48,38,"gold",.9,{r:6,e:3}),Ln(2,52,97,100,97,"panel2",{w:2,e:3}),Ln(2,76,78,76,116,"panel2",{w:2,e:3}),T(2,140,146,"•••• 4417","white",11,{m:1,e:3}),
+ Ln(2,100,78,230,62,"mut",{w:1,dash:"3 3",d:.4,e:3}),Ln(2,100,116,230,150,"mut",{w:1,dash:"3 3",d:.4,e:3}),R(2,230,62,110,88,"panel2",1,{r:8,st:"gold",d:.6,e:3}),...Array.from({length:16},(_,k)=>R(3-1,242+(k%4)*22,72+Math.floor(k/4)*18,16,12,"green",.6,{r:2,d:.8+.03*k,e:3})),
+ T(2,180,184,"speichert Daten verschlüsselt · 🔒 PIN","tx",10.5,{b:1,d:1,e:3}),
+ P(3,180,24,"Chips überall","gold",{e:4}),Ln(3,18,120,342,120,"line",{w:3,e:4}),...YR(3,50,"1974","Moreno","blue",{e:4}),...YR(3,140,"1991","SIM-Karte","green",{d:.3,e:4}),...YR(3,230,"1996","Geldkarte","gold",{d:.6,e:4}),...YR(3,318,"2015","Gesundheitskarte","red",{d:.9,e:4}),
+ T(3,140,162,"aus München","mut",9,{d:.3,e:4}),
+ P(4,180,24,"Heute","green"),...ICONROW(4,[["💳","Bankkarte"],["📱","SIM-Karte"],["🏥","Gesundheitskarte"],["🪪","Ausweis"]],86),P(4,180,188,"Oft kontaktlos per NFC","cyan",{d:.8})],
+ info:{was:"Eine Chipkarte ist eine Plastikkarte mit eingebautem Mikrochip. Der Chip speichert Daten sicher und kann sie verschlüsselt austauschen.",
+ so:"Du erkennst sie an dem kleinen goldenen Feld auf der Karte – das sind die Kontakte zum Chip darunter.",
+ bed:"Chipkarten machten Bezahlen, Telefonieren und Ausweisen sicherer und einfacher. Ohne die SIM-Karte gäbe es kein Handynetz.",
+ tipp:"Gib deine PIN niemals weiter. Rechne: Eine vierstellige PIN hat 10 × 10 × 10 × 10 = 10.000 mögliche Kombinationen."}},
+{id:"mp3",a:"computer",title:"Das MP3",sub:"1990er · Karlheinz Brandenburg · Fraunhofer IIS Erlangen",
+ steps:["Auf einer Musik-CD braucht eine Minute Musik rund 10 Megabyte. Für das langsame Internet der frühen 1990er-Jahre war das viel zu groß.",
+ "Am Fraunhofer-Institut in Erlangen in Bayern forscht ein Team um Karlheinz Brandenburg an einer Frage: Wie kann man Musik viel kleiner machen, ohne dass man es hört?",
+ "Der Trick heißt Psychoakustik: Unser Ohr hört nicht alles. Ein leiser Ton direkt neben einem lauten wird überdeckt. Diese Töne werden einfach weggelassen – und die Datei schrumpft.",
+ "So wird eine Musikdatei etwa 10-mal kleiner. Am 14. Juli 1995 bekommt das Format seine Dateiendung: .mp3. Zum Testen hörte das Team immer wieder das Lied „Tom's Diner“ von Suzanne Vega.",
+ "1998 kommt der erste MP3-Player auf den Markt, 2001 der iPod. Musik passt plötzlich millionenfach ins Internet – daraus entsteht später das Musik-Streaming. Eine Erfindung aus Bayern hat die Musikwelt verändert."],
+ els:[P(0,180,24,"Vorher: große Dateien","mut",{e:1}),E(0,90,96,"💿",44,{e:1}),T(0,90,144,"CD: ≈ 10 MB pro Minute","mut",10,{e:1}),E(0,270,96,"🐌",40,{e:1}),T(0,270,144,"Internet damals langsam","red",10,{b:1,e:1}),
+ P(1,180,24,"Erlangen · Fraunhofer IIS","gold",{e:2}),E(1,80,96,"👨‍🔬",44,{e:2}),T(1,80,146,"Karlheinz Brandenburg","gold",10.5,{b:1,e:2}),T(1,80,162,"Erlangen, Bayern","mut",9.5,{e:2}),
+ R(1,190,60,156,90,"gold",.1,{r:12,st:"gold",d:.4,e:2}),T(1,268,86,"Musik klein machen","tx",11,{b:1,d:.4,e:2}),T(1,268,106,"ohne dass man es","mut",10,{d:.4,e:2}),T(1,268,122,"hört","mut",10,{d:.4,e:2}),
+ P(2,180,24,"Was man nicht hört, kommt weg","cyan",{e:3}),FN(2,spektrum,{e:3}),T(2,120,196,"■ hörbar","cyan",10,{b:1,e:3}),T(2,250,196,"▢ überdeckt – weg damit","red",10,{b:1,e:3}),
+ P(3,180,24,"≈ 10-mal kleiner","gold",{e:4}),T(3,30,76,"Original","tx",10.5,{b:1,an:"start",e:4}),HB(3,110,66,220,16,"red",{e:4}),T(3,336,62,"50 MB","red",10,{b:1,an:"end",e:4}),
+ T(3,30,116,"MP3","tx",10.5,{b:1,an:"start",e:4}),HB(3,110,106,22,16,"green",{d:.5,e:4}),T(3,140,118,"≈ 5 MB","green",10,{b:1,an:"start",d:.5,e:4}),T(3,180,162,"Dateiendung „.mp3“ seit 14. Juli 1995","mut",10,{d:.8,e:4}),
+ P(4,180,24,"Musik für die Hosentasche","green"),...ICONROW(4,[["🎧","1998: MP3-Player"],["🎵","2001: iPod"],["📱","Streaming"]],92),P(4,180,190,"Eine Erfindung aus Bayern","gold",{d:.8})],
+ info:{was:"MP3 ist ein Format, das Musik und Sprache stark verkleinert (komprimiert), ohne dass man den Unterschied deutlich hört.",
+ so:"MP3-Dateien erkennst du an der Endung „.mp3“. Ob Handy, Auto-Radio oder Computer – fast jedes Gerät kann sie abspielen.",
+ bed:"Mit MP3 wurde Musik klein genug für Internet, MP3-Player und Smartphones. Es war der Anfang vom Musik-Streaming.",
+ tipp:"Rechne: Eine Musikdatei mit 50 MB wird als MP3 etwa 10-mal kleiner – also rund 5 MB. Erlangen liegt in Mittelfranken."}}
+);
+
+Q.push(
+ {q:"Wer baute 1623 die erste Rechenmaschine, die „Rechenuhr“?",a:["Wilhelm Schickard","Blaise Pascal","Konrad Zuse","Isaac Newton"],l:"rechenmaschine",ex:"Ein Professor aus Tübingen."},
+ {q:"An wen schrieb Schickard über seine Rechenuhr?",a:["An Johannes Kepler","An Galileo Galilei","An Isaac Newton","An Martin Luther"],l:"rechenmaschine",ex:"Der Brief an den Astronomen Kepler ist erhalten."},
+ {q:"Was ist der Zehnerübertrag?",a:["Dreht das Einer-Rad von 9 auf 0, geht das Zehner-Rad eins weiter","Ein Rad mit zehn Zähnen fällt ab","Man rechnet nur bis zehn","Eine Kurbel mit zehn Umdrehungen"],l:"rechenmaschine",ex:"Genau wie beim schriftlichen Addieren."},
+ {q:"Was ist hier zu sehen?",img:"rechenmaschine",st:2,a:["Zahnräder einer Rechenmaschine mit Zehnerübertrag","Drei Uhren","Ein Fahrradschloss","Drei Teller"],l:"rechenmaschine",ex:"Hunderter, Zehner und Einer – jedes Rad eine Stelle."},
+ {q:"Wer baute 1642 die „Pascaline“?",a:["Blaise Pascal","Gottfried Wilhelm Leibniz","Wilhelm Schickard","Charles Babbage"],l:"rechenmaschine",ex:"Für seinen Vater, einen Steuerbeamten."},
+ {q:"Was konnte die Maschine von Leibniz (1673)?",a:["Alle vier Grundrechenarten","Nur zählen","Musik spielen","Wetter vorhersagen"],l:"rechenmaschine",ex:"Plus, minus, mal und geteilt – mit der Staffelwalze."},
+ {q:"Rechne: Wie viele Zehnerüberträge gibt es bei 999 + 1?",a:["3","1","2","10"],l:"rechenmaschine",ex:"Einer, Zehner und Hunderter springen auf 0 – Ergebnis 1.000."},
+ {q:"Wer zeigte 1893 einen ersten Vorläufer des Reißverschlusses?",a:["Whitcomb Judson","Gideon Sundback","Levi Strauss","Karl Drais"],l:"reissverschluss",ex:"Den „Clasp Locker“ für Schuhe."},
+ {q:"Wer machte den Reißverschluss 1913 alltagstauglich?",a:["Gideon Sundback","Whitcomb Judson","Thomas Edison","Melitta Bentz"],l:"reissverschluss",ex:"Ein Ingenieur aus Schweden."},
+ {q:"Was macht der Schieber eines Reißverschlusses?",a:["Er drückt die Zähnchen ineinander oder trennt sie","Er klebt den Stoff","Er näht die Kanten zusammen","Er schneidet den Stoff"],l:"reissverschluss",ex:"Beim Öffnen trennt ein Keil die Zähnchen."},
+ {q:"Was ist hier zu sehen?",img:"reissverschluss",st:3,a:["Ein Reißverschluss mit Schieber","Eine Leiter","Ein Gleis","Ein Kamm"],l:"reissverschluss",ex:"Oben offen, unten greifen die Zähnchen ineinander."},
+ {q:"Woher kommt der englische Name „Zipper“?",a:["Von einer Firma für Gummistiefel (1923)","Von einem Vogel","Von einer Stadt in Amerika","Von einem Erfinder namens Zipp"],l:"reissverschluss",ex:"Das Wort ahmt das Geräusch beim Schließen nach."},
+ {q:"Rechne: Ein Reißverschluss ist 60 cm lang, auf jeder Seite sitzt alle 5 mm ein Zähnchen. Wie viele sind es pro Seite?",a:["120","12","300","60"],l:"reissverschluss",ex:"600 mm : 5 mm = 120."},
+ {q:"Wer entdeckte 1839, dass Licht Strom erzeugen kann?",a:["Edmond Becquerel","Thomas Edison","Albert Einstein","Michael Faraday"],l:"solarzelle",ex:"Er war erst 19 Jahre alt."},
+ {q:"Wann wurde die erste brauchbare Silizium-Solarzelle vorgestellt?",a:["1954","1839","1990","1900"],l:"solarzelle",ex:"Am 25. April 1954 bei den Bell Labs."},
+ {q:"Wie viel Prozent des Lichts nutzte die erste Solarzelle 1954?",a:["etwa 6 %","etwa 60 %","etwa 100 %","etwa 0,1 %"],l:"solarzelle",ex:"Heute schaffen Module über 20 %."},
+ {q:"Was ist hier zu sehen?",img:"solarzelle",st:2,a:["Eine Solarzelle macht aus Licht Strom","Ein Sandwich","Eine Ampel","Ein Aquarium"],l:"solarzelle",ex:"Licht stößt Elektronen an – die Lampe leuchtet."},
+ {q:"Welcher Satellit flog 1958 mit Solarzellen ins All?",a:["Vanguard 1","Sputnik 1","Hubble","Apollo 11"],l:"solarzelle",ex:"Er kreist bis heute um die Erde."},
+ {q:"Aus welchem Material bestehen die meisten Solarzellen?",a:["Silizium","Gold","Holz","Kupfer"],l:"solarzelle",ex:"Das gleiche Material wie Computerchips."},
+ {q:"Rechne: Eine Solarzelle liefert etwa 0,5 V. Wie viel Spannung ergeben 60 Zellen hintereinander?",a:["30 V","60 V","120 V","0,5 V"],l:"solarzelle",ex:"60 × 0,5 V = 30 V."},
+ {q:"Wann wurde der erste Herzschrittmacher in einen Menschen eingesetzt?",a:["Am 8. Oktober 1958","1895","1928","2001"],l:"herzschrittmacher",ex:"In Stockholm."},
+ {q:"Wer baute den ersten eingesetzten Herzschrittmacher?",a:["Der Ingenieur Rune Elmqvist","Thomas Edison","Wilhelm Röntgen","Alexander Fleming"],l:"herzschrittmacher",ex:"Eingesetzt hat ihn der Chirurg Åke Senning."},
+ {q:"Wie hilft ein Herzschrittmacher?",a:["Er gibt kleine Stromimpulse, damit das Herz regelmäßig schlägt","Er pumpt das Blut selbst","Er kühlt das Herz","Er misst nur die Temperatur"],l:"herzschrittmacher",ex:"Über eine dünne Elektrode im Herzen."},
+ {q:"Was ist hier zu sehen?",img:"herzschrittmacher",st:3,a:["Ein Herzschrittmacher mit Elektrode zum Herzen","Ein Handy mit Ladekabel","Eine Taschenlampe","Ein Kopfhörer"],l:"herzschrittmacher",ex:"Gerät mit Batterie und Kabel ins Herz."},
+ {q:"Wie lange hält die Batterie eines heutigen Herzschrittmachers ungefähr?",a:["etwa 10 Jahre","etwa 1 Woche","etwa 1 Monat","etwa 100 Jahre"],l:"herzschrittmacher",ex:"Danach wird das Gerät getauscht."},
+ {q:"Wie waren die ersten Herzschrittmacher in den 1950er-Jahren?",a:["Groß, außerhalb des Körpers und mit Kabel zur Steckdose","Winzig und kabellos","Aus Holz","Unsichtbar"],l:"herzschrittmacher",ex:"Die Patienten konnten kaum herumlaufen."},
+ {q:"Rechne: Ein Herz schlägt 70-mal pro Minute. Wie oft schlägt es in einer Stunde?",a:["4.200-mal","700-mal","7.000-mal","420-mal"],l:"herzschrittmacher",ex:"70 × 60 = 4.200."},
+ {q:"Wer meldete Ende der 1960er-Jahre die Chipkarte zum Patent an?",a:["Jürgen Dethloff und Helmut Gröttrup","Bill Gates und Paul Allen","Konrad Zuse","Steve Jobs"],l:"chipkarte",ex:"Zwei deutsche Ingenieure."},
+ {q:"Was sitzt unter dem goldenen Feld einer Chipkarte?",a:["Ein winziger Mikrochip","Ein Magnet","Eine Batterie","Ein Spiegel"],l:"chipkarte",ex:"Die goldenen Flächen sind die Kontakte."},
+ {q:"Wozu dient die PIN?",a:["Sie beweist, dass die Karte dir gehört","Sie lädt die Karte auf","Sie zeigt das Guthaben","Sie macht die Karte kontaktlos"],l:"chipkarte",ex:"Niemals weitergeben!"},
+ {q:"Was ist hier zu sehen?",img:"chipkarte",st:2,a:["Der Mikrochip in einer Chipkarte","Eine Tafel Schokolade","Ein Fernseher","Ein Fenster"],l:"chipkarte",ex:"Unter den Goldkontakten steckt ein kleiner Rechner."},
+ {q:"Aus welcher Stadt kam 1991 die erste SIM-Karte fürs Handy?",a:["München","Hamburg","Paris","New York"],l:"chipkarte",ex:"Von der Firma Giesecke+Devrient."},
+ {q:"Rechne: Wie viele mögliche Kombinationen hat eine vierstellige PIN?",a:["10.000","1.000","40","9.999.999"],l:"chipkarte",ex:"10 × 10 × 10 × 10 = 10.000."},
+ {q:"In welcher Stadt wurde das MP3-Format entwickelt?",a:["Erlangen","Berlin","Hamburg","Köln"],l:"mp3",ex:"Am Fraunhofer-Institut IIS in Bayern."},
+ {q:"Wer gilt als „Vater des MP3“?",a:["Karlheinz Brandenburg","Konrad Zuse","Steve Jobs","Tim Berners-Lee"],l:"mp3",ex:"Mit seinem Team am Fraunhofer IIS."},
+ {q:"Wie macht MP3 Musik kleiner?",a:["Töne, die das Ohr nicht hört, werden weggelassen","Die Musik wird schneller abgespielt","Die Lieder werden gekürzt","Es spielt nur noch die Melodie"],l:"mp3",ex:"Leise Töne neben lauten werden überdeckt."},
+ {q:"Was ist hier zu sehen?",img:"mp3",st:2,a:["Töne, die man nicht hört, werden weggelassen","Ein Stadtplan","Ein Bücherregal","Ein Gartenzaun"],l:"mp3",ex:"Die gestrichelten Balken fallen weg."},
+ {q:"Seit wann gibt es die Dateiendung „.mp3“?",a:["Seit dem 14. Juli 1995","Seit 1969","Seit 2007","Seit 1888"],l:"mp3",ex:"Vorher hieß das Format „MPEG Audio Layer 3“."},
+ {q:"Mit welchem Lied testete das MP3-Team besonders oft?",a:["„Tom's Diner“ von Suzanne Vega","„Happy Birthday“","„Stille Nacht“","Der Nationalhymne"],l:"mp3",ex:"Die klare Stimme zeigte jeden Fehler."},
+ {q:"Rechne: Eine Musikdatei hat 50 MB. Wie groß ist sie als MP3 ungefähr (etwa 10-mal kleiner)?",a:["5 MB","500 MB","40 MB","0,5 MB"],l:"mp3",ex:"50 : 10 = 5 MB."}
+);
+PAKETE.push({id:"p9",icon:"🏁",name:"Die letzten sechs",tag:"PAKET 9",ids:["rechenmaschine","reissverschluss","solarzelle","herzschrittmacher","chipkarte","mp3"],c:"cyan"});
+L.sort((a,b)=>{const ix=id=>{let n=0;for(const p of PAKETE){const k=p.ids.indexOf(id);if(k>=0)return n+k;n+=p.ids.length}return 999};return ix(a.id)-ix(b.id)});
+
 /* ---------- Hilfen ---------- */
 const lesson=id=>L.find(l=>l.id===id);
 const nrOf=id=>(PLAN.find(p=>p.id===id)||{}).nr;
@@ -1521,7 +1697,7 @@ function progArea(aid){const ls=L.filter(l=>l.a===aid),s=seen();return[ls.filter
 
 /* ---------- Ansichten ---------- */
 function viewHome(){const s=seen(),done=L.filter(l=>s[l.id]).length,best=store.get("best",null);
- let h=`<section class="hero"><div class="kicker mono">${AREAS.length} BEREICHE · ${L.length} LEKTIONEN · ${PLAN.length} ERFINDUNGEN GEPLANT</div><h1 class="mono">Erfindungen, die die Welt verändert haben</h1>
+ let h=`<section class="hero"><div class="kicker mono">${AREAS.length} BEREICHE · ${L.length} LEKTIONEN · ${L.length===PLAN.length?"ALLE "+PLAN.length+" ERFINDUNGEN":PLAN.length+" ERFINDUNGEN GEPLANT"}</div><h1 class="mono">Erfindungen, die die Welt verändert haben</h1>
  <p>Wer hat es erfunden, wie funktioniert es und was hat es verändert? Schritt für Schritt mit kleinen Videos.</p>
  <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p style="margin-top:6px;font-size:12px">${done} von ${L.length} Lektionen gesehen</p></section><div class="bento">
 `;
@@ -1529,7 +1705,7 @@ function viewHome(){const s=seen(),done=L.filter(l=>s[l.id]).length,best=store.g
  <p>${pk.ids.map(id=>lesson(id).title.replace(/^(Das|Die|Der) /,"")).join(" · ")}</p><div class="bar"><span class="t"><i style="width:${d/pk.ids.length*100}%"></i></span><span class="mono">${d}/${pk.ids.length}</span></div></button>`});
  AREAS.forEach((a,i)=>{const[d,n]=progArea(a.id),all=PLAN.filter(p=>p.a===a.id).length;h+=`<button class="tile" style="--ac:${col(a.c)}" onclick="go('#b-${a.id}')">
   <div class="ico">${a.icon}</div><div class="tag mono">BEREICH ${i+1}<br>${a.yrs}</div><h3>${a.name}</h3><p>${a.desc}</p>
-  <div class="bar"><span class="t"><i style="width:${n?d/n*100:0}%"></i></span><span class="mono">${d}/${n} · ${all-n} bald</span></div></button>`});
+  <div class="bar"><span class="t"><i style="width:${n?d/n*100:0}%"></i></span><span class="mono">${d}/${n}${all-n?" · "+(all-n)+" bald":""}</span></div></button>`});
  h+=`<button class="tile" style="--ac:var(--cyan)" onclick="go('#quiz')"><div class="ico">🎯</div><div class="tag mono">QUIZ</div><h3>Teste dein Wissen</h3>
  <p>10 zufällige Fragen aus ${Q.length} – mit Bilderfragen und Rechenaufgaben.</p><div class="bar"><span class="mono">Bestwert: ${best==null?"–":best+" / 10"}</span></div></button></div>
  <div class="note"><b>Hinweis:</b> Bei manchen Erfindungen ist umstritten, wer zuerst da war – die Lektionen nennen dann mehrere Erfinder. Jahreszahlen teils gerundet.</div>`;
