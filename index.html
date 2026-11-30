@@ -155,6 +155,24 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
 .theme select{background:transparent;color:var(--tx);border:0;font:inherit;font-size:12.5px;padding:6px 2px;cursor:pointer;outline:none;max-width:118px}
 @media(max-width:440px){.theme span{display:none}.theme select{max-width:100px}}
 .theme select option{background:var(--panel);color:var(--tx)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:6px 12px;font-size:12.5px;color:var(--mut)}
+.chip.on{background:var(--cyan);border-color:var(--cyan);color:#fff;font-weight:700}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.ep{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px -18px;padding:6px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.ep b{font-size:11px;letter-spacing:.12em;color:var(--cyan)}.ep span{font-size:11px;color:var(--mut)}
+.tli{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.tli .dot{position:absolute;left:-17px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px var(--bg)}
+.tli .yr{flex:none;width:86px;font-size:12px;font-weight:700;color:var(--ac)}
+.tli .tt{flex:1;min-width:0}.tli b{display:block;font-size:14px}.tli small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tli .chk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.tli.seen .chk{background:var(--ac);border-color:var(--ac);color:#fff}
+.de{font-size:12px}
+.debadge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--gold) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--tx);cursor:pointer}
+.demap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.demap span{font-size:11px;padding:4px 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
 </style>
 </head>
 <body>
@@ -168,7 +186,7 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
    </select></label>
   </header>
   <div id="view"></div>
-  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 30. November 2026 · Paket 1–9 · alle 48 Erfindungen</footer>
+  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 30. November 2026 · Paket 1–9 · alle 48 Erfindungen · Zeitstrahl & Made in Germany</footer>
  </main>
 </div>
 <script>
@@ -1690,6 +1708,26 @@ Q.push(
 PAKETE.push({id:"p9",icon:"🏁",name:"Die letzten sechs",tag:"PAKET 9",ids:["rechenmaschine","reissverschluss","solarzelle","herzschrittmacher","chipkarte","mp3"],c:"cyan"});
 L.sort((a,b)=>{const ix=id=>{let n=0;for(const p of PAKETE){const k=p.ids.indexOf(id);if(k>=0)return n+k;n+=p.ids.length}return 999};return ix(a.id)-ix(b.id)});
 
+/* ---------- Zeitstrahl & Made in Germany ---------- */
+const JAHR={1:1752,2:1769,3:1800,4:1834,5:1866,6:1879,7:1888,8:1954,9:1450,10:1826,11:1837,12:1861,13:1895,14:1884,15:1973,16:1989,17:-3500,18:1817,19:1804,20:1876,21:1886,22:1888,23:1893,24:1903,25:1596,26:1826,27:1876,28:1893,29:1901,30:1908,31:1945,32:1958,33:1285,34:1590,35:1608,36:1796,37:1895,38:1928,39:1971,40:1958,41:1623,42:1941,43:1947,44:1958,45:1969,46:1990,47:1994,48:1978};
+const DE={4:["Moritz Hermann Jacobi","Königsberg (Preußen)"],5:["Werner von Siemens","Berlin"],9:["Johannes Gutenberg","Mainz"],12:["Philipp Reis","Friedrichsdorf bei Frankfurt"],14:["Paul Nipkow","Berlin"],18:["Karl Drais","Mannheim"],20:["Nikolaus August Otto","Köln"],21:["Carl Benz","Mannheim"],23:["Rudolf Diesel","Augsburg"],27:["Carl von Linde","München"],30:["Melitta Bentz","Dresden"],32:["Artur Fischer","Tumlingen im Schwarzwald"],37:["Wilhelm Conrad Röntgen","Würzburg"],41:["Wilhelm Schickard","Tübingen"],42:["Konrad Zuse","Berlin"],45:["Jürgen Dethloff & Helmut Gröttrup","Deutschland"],46:["Karlheinz Brandenburg","Erlangen"]};
+PLAN.forEach(p=>{p.j=JAHR[p.nr];p.de=DE[p.nr]||null});
+const EPOCHEN=[[-1e9,1499,"Altertum & Mittelalter","bis 1499"],[1500,1799,"Frühe Neuzeit","1500–1799"],[1800,1899,"19. Jahrhundert","1800–1899"],[1900,1949,"Frühes 20. Jahrhundert","1900–1949"],[1950,1e9,"Modernes Zeitalter","ab 1950"]];
+function tlItem(p,s){const a=area(p.a);return `<button class="tli ${s[p.id]?"seen":""}" style="--ac:${col(a.c)}" onclick="go('#l-${p.id}')"><span class="dot"></span>
+ <span class="yr mono">${p.yr}</span><span class="tt"><b>${a.icon} ${p.title}${p.de?' <span class="de">🇩🇪</span>':""}</b><small>${p.who}</small></span><span class="chk">${s[p.id]?"✓":"▶"}</span></button>`}
+function viewZeit(){const s=seen(),f=store.get("tlf","alle");const ps=PLAN.filter(p=>p.id&&(f==="alle"||(f==="de"?p.de:p.a===f))).sort((a,b)=>a.j-b.j);
+ let h=`<button class="back" onclick="go('#start')">← Startseite</button><div class="ahead" style="--ac:var(--cyan)"><div class="ico">🕰️</div><h2 class="mono">Zeitstrahl</h2><p>Alle Erfindungen nach Jahren – vom Rad bis zum Smartphone. Tippe auf eine Erfindung, um die Lektion zu öffnen.</p></div>
+ <div class="chips">${[["alle","Alle"],["de","🇩🇪 Deutschland"],...AREAS.map(a=>[a.id,a.icon+" "+a.name])].map(([k,t])=>`<button class="chip ${f===k?"on":""}" onclick="store.set('tlf','${k}');route()">${t}</button>`).join("")}</div>
+ <p class="mono" style="color:var(--mut);font-size:12px;margin:2px 2px 10px">${ps.length} Erfindungen</p><div class="tl">`;
+ EPOCHEN.forEach(([v,b,n,z])=>{const g=ps.filter(p=>p.j>=v&&p.j<=b);if(!g.length)return;h+=`<div class="ep"><b class="mono">${n.toUpperCase()}</b><span>${z} · ${g.length}</span></div>`+g.map(p=>tlItem(p,s)).join("")});
+ return h+"</div>"}
+function viewDE(){const s=seen(),ps=PLAN.filter(p=>p.de&&p.id).sort((a,b)=>a.j-b.j);
+ let h=`<button class="back" onclick="go('#start')">← Startseite</button><div class="ahead" style="--ac:var(--gold)"><div class="ico">🇩🇪</div><h2 class="mono">Made in Germany</h2>
+ <p>${ps.length} der 48 Erfindungen stammen von deutschen Erfindern – vom Buchdruck in Mainz bis zum MP3 aus Erlangen.</p></div>
+ <div class="demap">${[...new Set(ps.map(p=>p.de[1].split(" ")[0].replace(/[(),]/g,"")))].filter(c=>c!=="Deutschland").map(c=>`<span class="mono">📍 ${c}</span>`).join("")}</div><div class="list">`;
+ ps.forEach(p=>{const a=area(p.a);h+=`<button class="lcard ${s[p.id]?"seen":""}" style="--ac:${col(a.c)}" onclick="go('#l-${p.id}')"><div style="font-size:26px">${a.icon}</div><div><div class="n mono">${p.yr} · ${p.de[1].toUpperCase()}</div><h4>${p.title}</h4><p>${p.de[0]}</p></div><span class="chk">${s[p.id]?"✓":"▶"}</span></button>`});
+ return h+`</div><div class="note"><b>Hinweis:</b> Beim Telefon (Reis/Bell) und beim Fernsehen (Nipkow/Baird) teilen sich deutsche und ausländische Erfinder den Ruhm. Viele weitere Erfindungen wurden später in Deutschland entscheidend weiterentwickelt.</div>`}
+
 /* ---------- Hilfen ---------- */
 const lesson=id=>L.find(l=>l.id===id);
 const nrOf=id=>(PLAN.find(p=>p.id===id)||{}).nr;
@@ -1703,6 +1741,8 @@ function viewHome(){const s=seen(),done=L.filter(l=>s[l.id]).length,best=store.g
 `;
  PAKETE.forEach(pk=>{const d=pk.ids.filter(id=>s[id]).length;h+=`<button class="tile big" style="--ac:${col(pk.c)}" onclick="go('#${pk.id}')"><div class="ico">${pk.icon}</div><div class="tag mono">${pk.tag}</div><h3 style="font-size:21px">${pk.name}</h3>
  <p>${pk.ids.map(id=>lesson(id).title.replace(/^(Das|Die|Der) /,"")).join(" · ")}</p><div class="bar"><span class="t"><i style="width:${d/pk.ids.length*100}%"></i></span><span class="mono">${d}/${pk.ids.length}</span></div></button>`});
+ h+=`<button class="tile" style="--ac:var(--cyan)" onclick="go('#zeit')"><div class="ico">🕰️</div><div class="tag mono">ZEITSTRAHL</div><h3>Vom Rad zum Smartphone</h3><p>Alle 48 Erfindungen nach Jahren – über 5.500 Jahre Geschichte.</p><div class="bar"><span class="mono">3500 v. Chr. → 2007</span></div></button>
+ <button class="tile" style="--ac:var(--gold)" onclick="go('#de')"><div class="ico">🇩🇪</div><div class="tag mono">MADE IN GERMANY</div><h3>Deutsche Erfinder</h3><p>${PLAN.filter(p=>p.de).length} Erfindungen – von Gutenberg bis zum MP3 aus Erlangen.</p><div class="bar"><span class="mono">Mainz · Mannheim · Berlin · Erlangen</span></div></button>`;
  AREAS.forEach((a,i)=>{const[d,n]=progArea(a.id),all=PLAN.filter(p=>p.a===a.id).length;h+=`<button class="tile" style="--ac:${col(a.c)}" onclick="go('#b-${a.id}')">
   <div class="ico">${a.icon}</div><div class="tag mono">BEREICH ${i+1}<br>${a.yrs}</div><h3>${a.name}</h3><p>${a.desc}</p>
   <div class="bar"><span class="t"><i style="width:${n?d/n*100:0}%"></i></span><span class="mono">${d}/${n}${all-n?" · "+(all-n)+" bald":""}</span></div></button>`});
@@ -1720,7 +1760,7 @@ function viewArea(aid){const a=area(aid);if(!a)return viewHome();const s=seen(),
  return h+"</div>"}
 function viewLesson(id){const l=lesson(id);if(!l)return viewHome();const a=area(l.a);markSeen(id);const i=L.indexOf(l),prev=L[i-1],next=L[i+1];
  return `<div style="--ac:${col(a.c)}"><button class="back" onclick="go('#b-${a.id}')">← ${a.name}</button>
- <div class="lh"><div class="n mono">${a.icon} ${a.name.toUpperCase()} · ERFINDUNG NR. ${nrOf(id)}</div><h2>${l.title}</h2><p style="margin:2px 0 0;color:var(--mut);font-size:13px">${l.sub}</p></div>
+ <div class="lh"><div class="n mono">${a.icon} ${a.name.toUpperCase()} · ERFINDUNG NR. ${nrOf(id)}</div><h2>${l.title}</h2>${(PLAN.find(p=>p.id===id)||{}).de?`<span class="debadge" onclick="go('#de')">🇩🇪 Made in Germany · ${(PLAN.find(p=>p.id===id)).de[1]}</span>`:""}<p style="margin:2px 0 0;color:var(--mut);font-size:13px">${l.sub}</p></div>
  <div class="player"><div class="stage"><svg id="svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg"></svg></div>
  <div class="ctrl"><div class="row"><button class="pbtn main" id="pp" aria-label="Abspielen/Pause">❚❚</button><input type="range" id="rng" min="0" max="1000" value="0" aria-label="Spulen"><button class="pbtn" id="rs" aria-label="Neustart">↺</button></div>
  <div class="row" style="margin-top:8px;justify-content:space-between"><div class="speeds"><button class="pbtn" data-s="0.5">½×</button><button class="pbtn" data-s="1">1×</button><button class="pbtn" data-s="2">2×</button></div><span class="mono" style="font-size:11px;color:var(--mut)">Schritte</span></div>
@@ -1757,7 +1797,7 @@ function bindQuiz(){const z=quiz;if(!z||z.i>=z.qs.length)return;const q=z.qs[z.i
 /* ---------- Seitenleiste (PC) ---------- */
 function renderSide(cur){const s=seen(),qv=(store._q||"").toLowerCase();
  let h=`<div class="brand" onclick="go('#start')"><div class="logo" style="background:linear-gradient(135deg,var(--gold),var(--orange))">💡</div><div><b class="mono">ERFINDER-SCHULE</b><small>${L.filter(l=>s[l.id]).length}/${L.length} gesehen</small></div></div>
- <input id="sq" placeholder="🔍 Erfindung suchen …" value="${esc(store._q||"")}">`+PAKETE.map(pk=>`<button class="si ${cur===pk.id?"on":""}" onclick="go('#${pk.id}')">${pk.icon} ${pk.tag}: ${pk.name}</button>`).join("");
+ <input id="sq" placeholder="🔍 Erfindung suchen …" value="${esc(store._q||"")}">`+PAKETE.map(pk=>`<button class="si ${cur===pk.id?"on":""}" onclick="go('#${pk.id}')">${pk.icon} ${pk.tag}: ${pk.name}</button>`).join("")+`<button class="si ${cur==="zeit"?"on":""}" onclick="go('#zeit')">🕰️ Zeitstrahl</button><button class="si ${cur==="de"?"on":""}" onclick="go('#de')">🇩🇪 Made in Germany</button>`;
  AREAS.forEach(a=>{const ps=PLAN.filter(p=>p.a===a.id&&(!qv||(p.title+" "+p.who+" "+p.yr+" "+(p.id?lesson(p.id).steps.join(" "):"")).toLowerCase().includes(qv)));if(!ps.length)return;
   h+=`<div class="sg mono" style="color:${col(a.c)}">${a.icon} ${a.name.toUpperCase()}</div>`;
   ps.forEach(p=>h+=p.id?`<button class="si ${cur===p.id?"on":""}" onclick="go('#l-${p.id}')">${p.title}<span class="d">${s[p.id]?"✓":""}</span></button>`:`<button class="si" style="color:var(--mut)" onclick="go('#b-${a.id}')">${p.title}<span class="d">bald</span></button>`)});
@@ -1769,6 +1809,8 @@ function route(){stopPlayer();const h=location.hash||"#start";const m=h.slice(1)
  if(m==="top"||PAKETE.some(p=>p.id===m)){const pid=m==="top"?"p1":m;v.innerHTML=viewPaket(pid);cur=pid}
  else if(m.startsWith("b-")){v.innerHTML=viewArea(m.slice(2))}
  else if(m.startsWith("l-")){const id=m.slice(2);v.innerHTML=viewLesson(id);cur=id;const l=lesson(id);if(l)startPlayer(l)}
+ else if(m==="zeit"){v.innerHTML=viewZeit();cur="zeit"}
+ else if(m==="de"){v.innerHTML=viewDE();cur="de"}
  else if(m==="quiz"){v.innerHTML=viewQuiz();bindQuiz();cur="quiz"}
  else v.innerHTML=viewHome();
  renderSide(cur);if(route._last!==h)window.scrollTo(0,0);route._last=h}
