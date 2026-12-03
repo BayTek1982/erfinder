@@ -173,6 +173,12 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
 .debadge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--gold) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));color:var(--tx);cursor:pointer}
 .demap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .demap span{font-size:11px;padding:4px 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+
+.sbtn{flex:none;width:38px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:15px;display:grid;place-items:center}
+.msearch{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;margin:0 0 12px;outline:none}
+.msearch:focus{border-color:var(--violet)}
+@media(min-width:1000px){.sbtn{display:none}}
+.brand small{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -181,12 +187,13 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
  <main>
   <header class="top">
    <div class="brand" onclick="go('#start')"><div class="logo" style="background:linear-gradient(135deg,var(--gold),var(--orange))">💡</div><div><b class="mono">BAYAZIT ERFINDER-SCHULE</b><small>Erfindungen, die die Welt verändert haben</small></div></div>
+   <button class="sbtn" onclick="go('#suche')" aria-label="Suche" title="Suche">🔍</button>
    <label class="theme" id="theme" title="Design"><span aria-hidden="true">🎨</span><select id="themeSel" aria-label="Design wählen">
     <option value="auto">◐ Auto</option><option value="light">☀ Hell</option><option value="dark">☾ Dunkel</option><option value="mitternacht">🌙 Mitternacht</option><option value="grau">◼ Grau</option><option value="schwarz">● Schwarz</option><option value="sepia">📜 Sepia</option>
    </select></label>
   </header>
   <div id="view"></div>
-  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 30. November 2026 · Paket 1–9 · alle 48 Erfindungen · Zeitstrahl & Made in Germany</footer>
+  <footer>Bayazit Erfinder-Schule · Lern-App · Stand: 3. Dezember 2026 · Paket 1–9 · alle 48 Erfindungen · Zeitstrahl & Made in Germany</footer>
  </main>
 </div>
 <script>
@@ -1728,6 +1735,14 @@ function viewDE(){const s=seen(),ps=PLAN.filter(p=>p.de&&p.id).sort((a,b)=>a.j-b
  ps.forEach(p=>{const a=area(p.a);h+=`<button class="lcard ${s[p.id]?"seen":""}" style="--ac:${col(a.c)}" onclick="go('#l-${p.id}')"><div style="font-size:26px">${a.icon}</div><div><div class="n mono">${p.yr} · ${p.de[1].toUpperCase()}</div><h4>${p.title}</h4><p>${p.de[0]}</p></div><span class="chk">${s[p.id]?"✓":"▶"}</span></button>`});
  return h+`</div><div class="note"><b>Hinweis:</b> Beim Telefon (Reis/Bell) und beim Fernsehen (Nipkow/Baird) teilen sich deutsche und ausländische Erfinder den Ruhm. Viele weitere Erfindungen wurden später in Deutschland entscheidend weiterentwickelt.</div>`}
 
+/* ---------- Suche ---------- */
+function sucheTreffer(qv){qv=qv.trim().toLowerCase();if(qv.length<2)return[];return PLAN.filter(p=>p.id).map(p=>{const l=lesson(p.id),a=area(p.a);const hay=(p.title+" "+p.who+" "+p.yr+" "+a.name+" "+(p.de?p.de[1]+" deutschland":"")).toLowerCase(),txt=l.steps.join(" ").toLowerCase();const s=hay.includes(qv)?2:txt.includes(qv)?1:0;return{p,a,s}}).filter(x=>x.s).sort((x,y)=>y.s-x.s||x.p.j-y.p.j)}
+function sucheListe(qv){const s=seen(),r=sucheTreffer(qv);if(qv.trim().length<2)return `<p style="color:var(--mut);font-size:13px">Tippe mindestens 2 Buchstaben – zum Beispiel „Motor“, „Benz“, „1879“ oder „Licht“.</p>`;
+ if(!r.length)return `<p style="color:var(--mut);font-size:13px">Nichts gefunden. Versuch ein anderes Wort.</p>`;
+ return `<p class="mono" style="color:var(--mut);font-size:12px;margin:0 2px 8px">${r.length} Treffer</p><div class="list">`+r.map(({p,a})=>`<button class="lcard ${s[p.id]?"seen":""}" style="--ac:${col(a.c)}" onclick="go('#l-${p.id}')"><div style="font-size:26px">${a.icon}</div><div><div class="n mono">${p.yr} · ${a.name.toUpperCase()}</div><h4>${p.title}${p.de?" 🇩🇪":""}</h4><p>${p.who}</p></div><span class="chk">${s[p.id]?"✓":"▶"}</span></button>`).join("")+"</div>"}
+function viewSuche(){return `<button class="back" onclick="go('#start')">← Startseite</button><div class="ahead" style="--ac:var(--violet)"><div class="ico">🔍</div><h2 class="mono">Suche</h2><p>Erfindung, Erfinder, Jahr oder Stichwort.</p></div>
+ <input id="mq" class="msearch" type="search" placeholder="🔍 z. B. Motor, Röntgen, 1886 …" value="${esc(store._q||"")}" autocomplete="off"><div id="mres">${sucheListe(store._q||"")}</div>`}
+function bindSuche(){const i=$("#mq");if(!i)return;i.oninput=()=>{store._q=i.value;$("#mres").innerHTML=sucheListe(i.value)};setTimeout(()=>i.focus(),50)}
 /* ---------- Hilfen ---------- */
 const lesson=id=>L.find(l=>l.id===id);
 const nrOf=id=>(PLAN.find(p=>p.id===id)||{}).nr;
@@ -1776,9 +1791,11 @@ function viewLesson(id){const l=lesson(id);if(!l)return viewHome();const a=area(
 /* ---------- Quiz ---------- */
 let quiz=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newQuiz(){quiz={qs:shuffle(Q).slice(0,10).map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))})),i:0,pts:0,wrong:[],answered:false}}
-function viewQuiz(){if(!quiz)newQuiz();const z=quiz,n=z.qs.length;const back=`<button class="back" onclick="go('#start')">← Startseite</button>`;
- if(z.i>=n){const best=Math.max(store.get("best",0)||0,z.pts);store.set("best",best);const rep=[...new Set(z.wrong)].map(lesson);
+function quizPool(){const f=store.get("qf","alle");return Q.filter(q=>{if(f==="alle")return true;const l=lesson(q.l);if(!l)return false;if(f==="de")return!!(PLAN.find(p=>p.id===l.id)||{}).de;return l.a===f})}
+function quizChips(){const f=store.get("qf","alle");return `<div class="chips">${[["alle","🎯 Alle"],["de","🇩🇪 Deutschland"],...AREAS.map(a=>[a.id,a.icon+" "+a.name])].map(([k,t])=>`<button class="chip ${f===k?"on":""}" onclick="store.set('qf','${k}');quiz=null;route()">${t}</button>`).join("")}</div>`}
+function newQuiz(){quiz={qs:shuffle(quizPool()).slice(0,10).map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))})),i:0,pts:0,wrong:[],answered:false}}
+function viewQuiz(){if(!quiz)newQuiz();const z=quiz,n=z.qs.length;const back=`<button class="back" onclick="go('#start')">← Startseite</button>`+(z.i===0&&!z.answered?quizChips()+`<p class="mono" style="color:var(--mut);font-size:12px;margin:0 2px 10px">${quizPool().length} Fragen in dieser Auswahl · 10 pro Durchgang</p>`:"");
+ if(z.i>=n){const bk="best"+(store.get("qf","alle")==="alle"?"":"_"+store.get("qf","alle")),best=Math.max(store.get(bk,0)||0,z.pts);store.set(bk,best);const rep=[...new Set(z.wrong)].map(lesson);
   return `<div style="--ac:var(--cyan)">${back}<div class="qcard" style="text-align:center"><div class="kicker mono">ERGEBNIS</div><div class="score mono">${z.pts} / ${n}</div><p style="color:var(--mut);margin:0">Bestwert: ${best} / ${n}</p>
   ${rep.length?`<p style="margin:16px 0 0;text-align:left;font-weight:700">Diese Lektionen solltest du wiederholen:</p><ul class="rep">${rep.map(l=>`<li><button onclick="go('#l-${l.id}')">${area(l.a).icon} ${l.title}</button></li>`).join("")}</ul>`:`<p style="margin-top:14px">Alles richtig – stark! 🏆</p>`}
   <div class="qbtns"><button class="main" onclick="newQuiz();route()">Neues Quiz</button><button onclick="go('#start')">Zurück</button></div></div></div>`}
@@ -1811,7 +1828,8 @@ function route(){stopPlayer();const h=location.hash||"#start";const m=h.slice(1)
  else if(m.startsWith("l-")){const id=m.slice(2);v.innerHTML=viewLesson(id);cur=id;const l=lesson(id);if(l)startPlayer(l)}
  else if(m==="zeit"){v.innerHTML=viewZeit();cur="zeit"}
  else if(m==="de"){v.innerHTML=viewDE();cur="de"}
- else if(m==="quiz"){v.innerHTML=viewQuiz();bindQuiz();cur="quiz"}
+ else if(m==="suche"){v.innerHTML=viewSuche();bindSuche();cur="suche"}
+ else if(m==="quiz"){v.innerHTML=viewQuiz();bindQuiz();cur="quiz";const c=document.querySelector(".chip.on");if(c&&c.scrollIntoView)c.scrollIntoView({inline:"center",block:"nearest"})}
  else v.innerHTML=viewHome();
  renderSide(cur);if(route._last!==h)window.scrollTo(0,0);route._last=h}
 window.addEventListener("hashchange",()=>{if(quiz&&quiz.i>=quiz.qs.length)quiz=null;route()});
